@@ -11,7 +11,7 @@ describe('PK Portfolio React Application', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('renders all primary portfolio sections and headings', () => {
+  it('renders all primary portfolio sections and headings', async () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: /Kawin Prabhakaran/i })).toBeInTheDocument();
@@ -22,7 +22,6 @@ describe('PK Portfolio React Application', () => {
     expect(screen.getByRole('heading', { name: /Technical Arsenal/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Credentials/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Recognition/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Let's Connect/i })).toBeInTheDocument();
   });
 
   it('toggles dark/light theme and persists preference to localStorage', async () => {

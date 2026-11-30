@@ -1,14 +1,17 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AboutSection } from '../../features/about/AboutSection';
 import { AchievementsSection } from '../../features/achievements/AchievementsSection';
 import { CertificationsSection } from '../../features/certifications/CertificationsSection';
-import { ContactSection } from '../../features/contact/ContactSection';
 import { EducationSection } from '../../features/education/EducationSection';
 import { ExperienceSection } from '../../features/experience/ExperienceSection';
 import { HeroSection } from '../../features/hero/HeroSection';
 import { ProjectsSection } from '../../features/projects/ProjectsSection';
 import { SkillsSection } from '../../features/skills/SkillsSection';
+
+const ContactSection = lazy(() =>
+  import('../../features/contact/ContactSection').then((m) => ({ default: m.ContactSection }))
+);
 import {
   SEOHead,
   StructuredData,
@@ -50,7 +53,9 @@ export function HomePage() {
       <SkillsSection />
       <CertificationsSection />
       <AchievementsSection />
-      <ContactSection />
+      <Suspense fallback={null}>
+        <ContactSection />
+      </Suspense>
     </>
   );
 }
