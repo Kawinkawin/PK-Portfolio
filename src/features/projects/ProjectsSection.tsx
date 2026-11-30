@@ -312,9 +312,10 @@ export function ProjectsSection() {
             <button
               key={project.id}
               type="button"
+              role="tab"
+              aria-selected={index === activeDotIndex}
               className={`carousel-dot${index === activeDotIndex ? ' active' : ''}`}
               aria-label={`Go to slide ${index + 1}`}
-              aria-current={index === activeDotIndex ? 'true' : undefined}
               onClick={() => {
                 if (!isTransitioning) {
                   moveSlide(index);

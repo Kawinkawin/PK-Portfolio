@@ -64,7 +64,7 @@ describe('PK Portfolio React Application', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const dots = screen.getAllByRole('button', { name: /Go to slide/i });
+    const dots = screen.getAllByRole('tab', { name: /Go to slide/i });
     expect(dots).toHaveLength(9);
     expect(dots[0]).toHaveClass('active');
 

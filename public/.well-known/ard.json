@@ -1,0 +1,32 @@
+{
+  "ard_version": "1.0.0",
+  "name": "Kawin Prabhakaran (Kawin P) — AI/ML Engineer Portfolio",
+  "description": "Official portfolio of Kawin Prabhakaran (Kawin P), AI/ML Engineer specializing in Generative AI, RAG systems, LLM integrations, Model Context Protocol (MCP), and Python backend development.",
+  "url": "https://kawinprabhakaran.online/",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "type": "llms-txt",
+      "url": "https://kawinprabhakaran.online/llms.txt",
+      "description": "LLM-friendly factual summary of Kawin Prabhakaran's profile, experience, skills, and projects."
+    },
+    {
+      "name": "sitemap.xml",
+      "type": "sitemap",
+      "url": "https://kawinprabhakaran.online/sitemap.xml",
+      "description": "XML sitemap of all public portfolio routes."
+    },
+    {
+      "name": "robots.txt",
+      "type": "robots",
+      "url": "https://kawinprabhakaran.online/robots.txt",
+      "description": "Crawler and AI agent access directives."
+    },
+    {
+      "name": "About Kawin P",
+      "type": "webpage",
+      "url": "https://kawinprabhakaran.online/about",
+      "description": "Professional biography, expertise, and contact links for Kawin Prabhakaran."
+    }
+  ]
+}
