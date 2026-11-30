@@ -1,39 +1,29 @@
 # Kawin P — Portfolio robots.txt
 # https://kawinprabhakaran.online
+# Note: Cloudflare Managed Content prepends Content-Signal and AI training crawler blocks at the edge.
 
+# General path rules (preserve dev/test artifact blocks)
 User-agent: *
 Allow: /
-
-# Crawl-delay (optional; skip if you prefer full-speed crawling)
-# Crawl-delay: 10
-
-# Block dev/test artifacts
 Disallow: /test-results/
 Disallow: /playwright-report/
 
-# AI crawlers — explicitly permit for AEO
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
+# Search engines
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
+# AI search & retrieval crawlers (AEO)
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# Sitemap
 Sitemap: https://kawinprabhakaran.online/sitemap.xml
