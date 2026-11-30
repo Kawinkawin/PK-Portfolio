@@ -16,56 +16,51 @@ const BASE = SITE_CONFIG.baseUrl;
 /** Per-page SEO metadata — every route must have a unique entry */
 export const SEO_CONFIG = {
   home: {
-    title: 'Kawin Prabhakaran | AI/ML Engineer | Generative AI, RAG & MCP',
+    title: 'Kawin P | AI/ML Engineer',
     description:
-      "Explore Kawin Prabhakaran's portfolio — an AI/ML Engineer building Generative AI applications, RAG systems, LLM integrations, MCP-based workflows, and Python backend solutions.",
+      'Official website of Kawin P, also known as Kawin Prabhakaran — AI/ML Engineer specializing in Generative AI, RAG systems, LLM integrations, MCP workflows, and Python backend development.',
     keywords: [
-      'Kawin Prabhakaran',
       'Kawin P',
-      'AI Data Science Engineer',
-      'Web Developer Portfolio',
-      'Machine Learning Engineer',
-      'Deep Learning',
-      'NLP Engineer',
-      'React Developer',
-      'Python Developer',
-      'Full Stack Developer',
-      'AIML Engineer Teceze',
+      'Kawin Prabhakaran',
+      'AI/ML Engineer',
+      'Generative AI Developer',
+      'RAG Engineer',
+      'LLM Application Developer',
+      'Model Context Protocol',
+      'MCP',
+      'Python AI Developer',
       'Sri Eshwar College of Engineering',
-      'B.Tech AI Data Science',
-      'Coimbatore developer',
-      'Market Mind AI',
-      'Arogyam.ai',
+      'Teceze',
     ],
     canonicalPath: '/',
-    ogTitle: 'Kawin Prabhakaran (Kawin P) | AI & Data Science Engineer | Official Portfolio',
+    ogTitle: 'Kawin P | AI/ML Engineer',
     ogDescription:
-      'Explore the official portfolio of Kawin Prabhakaran (Kawin P), an AI & Data Science Engineer specializing in Machine Learning, Deep Learning, NLP, and Full-Stack Development.',
+      'Explore the professional profile, AI/ML expertise and projects of Kawin P (Kawin Prabhakaran).',
     ogImage: SITE_CONFIG.defaultOgImage,
   } satisfies PageSEOConfig,
 
   about: {
-    title: 'About Kawin Prabhakaran (Kawin P) | AI & Data Science Engineer',
+    title: 'About Kawin P | Kawin Prabhakaran',
     description:
-      'Learn about Kawin Prabhakaran (Kawin P), an AI & Data Science Engineer at Teceze Ltd and B.Tech AI & DS student at Sri Eshwar College of Engineering. Explore his expertise, projects, and background.',
+      'Learn about Kawin P (Kawin Prabhakaran), an AI/ML Engineer at Teceze Ltd and B.Tech AI & DS graduate from Sri Eshwar College of Engineering.',
     keywords: [
-      'About Kawin Prabhakaran',
-      'Kawin P biography',
-      'AI & Data Science Engineer',
-      'Teceze Ltd AIML Engineer',
+      'About Kawin P',
+      'Kawin Prabhakaran',
+      'AI/ML Engineer',
+      'Teceze Ltd',
       'Sri Eshwar College of Engineering',
     ],
     canonicalPath: '/about',
-    ogTitle: 'About Kawin Prabhakaran (Kawin P) | AI & Data Science Engineer',
+    ogTitle: 'About Kawin P | Kawin Prabhakaran',
     ogDescription:
-      'Professional biography of Kawin Prabhakaran (Kawin P) — AI & Data Science Engineer, Web Developer, and B.Tech AI & DS student.',
+      'Official biography of Kawin P (Kawin Prabhakaran) — AI/ML Engineer specializing in Generative AI, RAG, LLMs, and MCP integrations.',
     ogImage: SITE_CONFIG.defaultOgImage,
   } satisfies PageSEOConfig,
 
   notFound: {
-    title: '404 — Page Not Found | Kawin Prabhakaran Portfolio',
+    title: '404 — Page Not Found | Kawin P',
     description:
-      'The requested page does not exist. Return to the Kawin Prabhakaran (Kawin P) portfolio homepage.',
+      'The requested page does not exist. Return to the official portfolio of Kawin P (Kawin Prabhakaran).',
     keywords: [],
     canonicalPath: '/404',
     noIndex: true,
@@ -79,8 +74,8 @@ export function getProjectSeoConfig(project: {
   techStack: string[];
 }): PageSEOConfig {
   return {
-    title: `${project.title} | Project by Kawin Prabhakaran (Kawin P)`,
-    description: `${project.description} Built by Kawin Prabhakaran using ${project.techStack.join(', ')}.`,
+    title: `${project.title} | AI/ML Projects | Kawin P`,
+    description: `${project.description} Built by Kawin P (Kawin Prabhakaran) using ${project.techStack.join(', ')}.`,
     keywords: [
       project.title,
       'Kawin Prabhakaran',

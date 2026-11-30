@@ -14,10 +14,10 @@ const ABOUT_PAGE_SCHEMAS = [
   buildPersonSchema(),
   {
     '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    '@id': `${SITE_CONFIG.baseUrl}/about#aboutpage`,
+    '@type': 'ProfilePage',
+    '@id': `${SITE_CONFIG.baseUrl}/about#profile`,
     url: getCanonicalUrl('/about'),
-    name: SEO_CONFIG.about.title,
+    name: 'About Kawin P',
     description: SEO_CONFIG.about.description,
     mainEntity: {
       '@id': `${SITE_CONFIG.baseUrl}/#person`,
@@ -34,7 +34,7 @@ const ABOUT_PAGE_SCHEMAS = [
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'About Kawin Prabhakaran',
+          name: 'About Kawin P',
           item: getCanonicalUrl('/about'),
         },
       ],

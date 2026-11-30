@@ -32,6 +32,7 @@ export function SEOHead({
     <Helmet>
       {/* Primary */}
       <title>{title}</title>
+      <meta name="application-name" content={SITE_CONFIG.siteName} />
       <meta name="description" content={description} />
       {keywordsString && <meta name="keywords" content={keywordsString} />}
       <meta name="author" content={SITE_CONFIG.author.name} />
@@ -49,6 +50,7 @@ export function SEOHead({
       <meta property="og:title" content={resolvedOgTitle} />
       <meta property="og:description" content={resolvedOgDescription} />
       <meta property="og:image" content={resolvedOgImage} />
+      <meta property="og:image:alt" content="Kawin P - AI/ML Engineer" />
       <meta property="og:image:width" content="400" />
       <meta property="og:image:height" content="400" />
       <meta property="og:locale" content="en_IN" />
