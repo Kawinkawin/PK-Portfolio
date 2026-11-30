@@ -36,6 +36,7 @@ export function SEOHead({
       {keywordsString && <meta name="keywords" content={keywordsString} />}
       <meta name="author" content={SITE_CONFIG.author.name} />
       <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
+      <meta name="googlebot" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
       {googleSiteVerification && (
         <meta name="google-site-verification" content={googleSiteVerification} />
       )}

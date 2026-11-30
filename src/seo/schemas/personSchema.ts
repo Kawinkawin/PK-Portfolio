@@ -1,7 +1,7 @@
 import { SITE_CONFIG } from '../config/siteConfig';
 
 /**
- * schema.org/Person — Kawin P
+ * schema.org/Person — Kawin P (Kawin Prabhakaran)
  * https://schema.org/Person
  */
 export function buildPersonSchema() {
@@ -9,11 +9,12 @@ export function buildPersonSchema() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${SITE_CONFIG.baseUrl}/#person`,
-    name: SITE_CONFIG.author.fullName,
-    alternateName: SITE_CONFIG.author.name,
-    jobTitle: SITE_CONFIG.author.jobTitle,
-    description: SITE_CONFIG.author.description,
-    url: SITE_CONFIG.author.url,
+    name: SITE_CONFIG.author.name,
+    alternateName: [SITE_CONFIG.author.fullName, 'Kawin'],
+    jobTitle: 'AI/ML Engineer',
+    description:
+      'Kawin P, also known as Kawin Prabhakaran, is an AI/ML Engineer specializing in Generative AI, Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), Model Context Protocol (MCP), and Python backend development.',
+    url: `${SITE_CONFIG.baseUrl}/`,
     image: {
       '@type': 'ImageObject',
       url: SITE_CONFIG.author.image,
@@ -38,21 +39,51 @@ export function buildPersonSchema() {
       name: SITE_CONFIG.author.worksFor,
     },
     knowsAbout: [
+      'Generative AI',
+      'Large Language Models (LLMs)',
+      'Retrieval-Augmented Generation (RAG)',
+      'Model Context Protocol (MCP)',
+      'Agentic AI',
+      'Prompt Engineering',
+      'Python',
+      'Flask',
+      'REST APIs',
+      'Asyncio',
       'Machine Learning',
       'Deep Learning',
       'Natural Language Processing',
-      'Artificial Intelligence',
-      'Data Science',
-      'React.js',
-      'Python',
-      'Flask',
+      'Computer Vision',
       'Docker',
       'AWS',
-      'Computer Vision',
-      'Large Language Models',
-      'Generative AI',
-      'Full Stack Development',
     ],
-    sameAs: [SITE_CONFIG.socials.github, SITE_CONFIG.socials.linkedin],
+    sameAs: [SITE_CONFIG.socials.linkedin, SITE_CONFIG.socials.github],
+  };
+}
+
+/**
+ * Combined @graph schema connecting Person and WebSite entities
+ * as recommended by Google for personal brand & site name recognition.
+ */
+export function buildIdentityGraphSchema() {
+  const { '@context': _personCtx, ...personEntity } = buildPersonSchema();
+  void _personCtx;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personEntity,
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_CONFIG.baseUrl}/#website`,
+        url: `${SITE_CONFIG.baseUrl}/`,
+        name: SITE_CONFIG.siteName,
+        alternateName: SITE_CONFIG.author.fullName,
+        description: 'Official website of Kawin P (Kawin Prabhakaran), AI/ML Engineer.',
+        inLanguage: 'en-IN',
+        publisher: {
+          '@id': `${SITE_CONFIG.baseUrl}/#person`,
+        },
+      },
+    ],
   };
 }

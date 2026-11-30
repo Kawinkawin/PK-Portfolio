@@ -68,7 +68,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/kawin-prahakaran/',
+    href: 'https://www.linkedin.com/in/kawinprabhakaran/',
     iconClass: 'fab fa-linkedin-in',
   },
   {

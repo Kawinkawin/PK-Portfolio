@@ -7,8 +7,8 @@ export const SITE_CONFIG = {
   /** Canonical domain (no trailing slash) */
   baseUrl: 'https://kawinprabhakaran.online',
 
-  /** Site name used in OG / Twitter titles */
-  siteName: "Kawin P's Portfolio",
+  /** Site name used in OG / Twitter titles and WebSite schema */
+  siteName: 'Kawin P',
 
   /** Primary author */
   author: {
@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
   /** Social profiles (sameAs for schema.org Person) */
   socials: {
     github: 'https://github.com/Kawinkawin',
-    linkedin: 'https://www.linkedin.com/in/kawin-prahakaran/',
+    linkedin: 'https://www.linkedin.com/in/kawinprabhakaran/',
   },
 
   /** Default OG / Twitter image (1200×630 recommended) */

@@ -10,7 +10,7 @@ export function StructuredData({ schemas }: { schemas: Record<string, unknown>[]
           key={index}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema, null, 0),
+            __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
           }}
         />
       ))}

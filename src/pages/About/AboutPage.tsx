@@ -145,7 +145,7 @@ export function AboutPage() {
                 <li>
                   <strong>LinkedIn:</strong>{' '}
                   <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
-                    linkedin.com/in/kawin-prahakaran
+                    linkedin.com/in/kawinprabhakaran
                   </a>
                 </li>
               </ul>

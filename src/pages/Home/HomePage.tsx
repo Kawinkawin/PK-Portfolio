@@ -13,16 +13,14 @@ import {
   SEOHead,
   StructuredData,
   SEO_CONFIG,
-  buildPersonSchema,
-  buildWebSiteSchema,
+  buildIdentityGraphSchema,
   buildProfilePageSchema,
   buildProjectsSchema,
 } from '../../seo';
 
 /** Schemas are stable constants — defined outside the component to avoid re-creation */
 const HOME_SCHEMAS = [
-  buildPersonSchema(),
-  buildWebSiteSchema(),
+  buildIdentityGraphSchema(),
   buildProfilePageSchema(),
   ...buildProjectsSchema(),
 ];

@@ -36,7 +36,7 @@ AI/ML Engineer focused on building practical AI-powered applications, LLM-integr
 - [Download Resume](https://drive.google.com/file/d/1KO7HutVhAmtQRTJVL02phgwwNfBS5nxG/view?usp=drive_link)
 - [Contact Me](mailto:kawinprabha08@gmail.com)
 - [GitHub](https://github.com/Kawinkawin)
-- [LinkedIn](https://www.linkedin.com/in/kawin-prahakaran/)
+- [LinkedIn](https://www.linkedin.com/in/kawinprabhakaran/)
 
 ### Key Stats
 - **300+** LeetCode Problems
@@ -160,7 +160,7 @@ I have hands-on experience developing Retrieval-Augmented Generation (RAG) appli
 - **Email:** kawinprabha08@gmail.com
 - **Phone:** +91 99949 68155
 - **GitHub:** https://github.com/Kawinkawin
-- **LinkedIn:** https://www.linkedin.com/in/kawin-prahakaran/
+- **LinkedIn:** https://www.linkedin.com/in/kawinprabhakaran/
 `;
 
 const MARKDOWN_ABOUT = `---
@@ -193,7 +193,7 @@ I design and build intelligent, data-driven applications that combine Machine Le
 
 - **Email:** kawinprabha08@gmail.com
 - **GitHub:** https://github.com/Kawinkawin
-- **LinkedIn:** https://www.linkedin.com/in/kawin-prahakaran/
+- **LinkedIn:** https://www.linkedin.com/in/kawinprabhakaran/
 - [Back to Portfolio](${BASE_URL}/)
 `;
 

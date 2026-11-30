@@ -54,27 +54,45 @@
     />
     <meta name="twitter:image" content="https://kawinprabhakaran.online/assets/image.png" />
 
-    <!-- JSON-LD: Person (static fallback with real data) -->
+    <!-- JSON-LD: Person & WebSite @graph (static fallback with real data) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "https://kawinprabhakaran.online/#person",
-        "name": "Kawin P",
-        "alternateName": "Kawin Prabhakaran",
-        "jobTitle": "AI & Data Science Engineer | Web Developer",
-        "url": "https://kawinprabhakaran.online",
-        "image": "https://kawinprabhakaran.online/assets/image.png",
-        "email": "kawinprabha08@gmail.com",
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Sri Eshwar College of Engineering"
-        },
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Teceze Ltd"
-        },
-        "sameAs": ["https://github.com/Kawinkawin", "https://www.linkedin.com/in/kawin-prahakaran/"]
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://kawinprabhakaran.online/#person",
+            "name": "Kawin P",
+            "alternateName": ["Kawin Prabhakaran", "Kawin"],
+            "jobTitle": "AI/ML Engineer",
+            "description": "Kawin P, also known as Kawin Prabhakaran, is an AI/ML Engineer specializing in Generative AI, RAG, LLMs, and MCP integrations.",
+            "url": "https://kawinprabhakaran.online/",
+            "image": "https://kawinprabhakaran.online/assets/image.png",
+            "email": "kawinprabha08@gmail.com",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Sri Eshwar College of Engineering"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Teceze Ltd"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/kawinprabhakaran/",
+              "https://github.com/Kawinkawin"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kawinprabhakaran.online/#website",
+            "url": "https://kawinprabhakaran.online/",
+            "name": "Kawin P",
+            "alternateName": "Kawin Prabhakaran",
+            "publisher": {
+              "@id": "https://kawinprabhakaran.online/#person"
+            }
+          }
+        ]
       }
     </script>
 
@@ -92,9 +110,9 @@
         <h1>Hi, I'm Kawin Prabhakaran</h1>
         <p>Building Intelligent Systems with Generative AI.</p>
         <p>
-          AI/ML Engineer at Teceze Ltd specializing in Generative AI, Retrieval-Augmented
-          Generation (RAG), Large Language Models (LLMs), Model Context Protocol (MCP), and Python
-          backend development.
+          AI/ML Engineer at Teceze Ltd specializing in Generative AI, Retrieval-Augmented Generation
+          (RAG), Large Language Models (LLMs), Model Context Protocol (MCP), and Python backend
+          development.
         </p>
         <nav aria-label="Primary">
           <a href="/about">About Kawin Prabhakaran</a> |
@@ -103,7 +121,7 @@
           <a href="/projects/lms-automation-portal">LMS Automation Portal</a> |
           <a href="/projects/arogyam-ai">Arogyam.ai</a> |
           <a href="https://github.com/Kawinkawin">GitHub</a> |
-          <a href="https://www.linkedin.com/in/kawin-prahakaran/">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/kawinprabhakaran/">LinkedIn</a>
         </nav>
       </main>
     </div>

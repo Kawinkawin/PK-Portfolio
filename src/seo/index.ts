@@ -8,7 +8,7 @@ export { GoogleAnalytics } from './components/GoogleAnalytics';
 export { initGoogleAnalytics, trackPageView, trackEvent } from './analytics/googleAnalytics';
 export { SITE_CONFIG } from './config/siteConfig';
 export { SEO_CONFIG, getCanonicalUrl, getProjectSeoConfig } from './config/seoConfig';
-export { buildPersonSchema } from './schemas/personSchema';
+export { buildPersonSchema, buildIdentityGraphSchema } from './schemas/personSchema';
 export { buildWebSiteSchema } from './schemas/websiteSchema';
 export { buildProfilePageSchema } from './schemas/webpageSchema';
 export { buildProjectsSchema } from './schemas/projectSchemas';
