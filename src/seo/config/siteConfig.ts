@@ -30,6 +30,7 @@ export const SITE_CONFIG = {
   socials: {
     github: 'https://github.com/Kawinkawin',
     linkedin: 'https://www.linkedin.com/in/kawinprabhakaran/',
+    discord: 'https://discord.com/users/1577279392571199539',
   },
 
   /** Default OG / Twitter image (1200×630 recommended) */

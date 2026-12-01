@@ -72,6 +72,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
     iconClass: 'fab fa-linkedin-in',
   },
   {
+    id: 'discord',
+    label: 'Discord',
+    href: 'https://discord.com/users/1577279392571199539',
+    iconClass: 'fab fa-discord',
+  },
+  {
     id: 'leetcode',
     label: 'LeetCode',
     href: '#',

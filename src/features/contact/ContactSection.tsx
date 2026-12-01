@@ -12,7 +12,9 @@ type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
 export function ContactSection() {
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [submitError, setSubmitError] = useState<string>('');
+  const [phoneCopied, setPhoneCopied] = useState<boolean>(false);
   const resetTimerRef = useRef<number | undefined>(undefined);
+  const copyTimerRef = useRef<number | undefined>(undefined);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   const {
@@ -35,9 +37,27 @@ export function ContactSection() {
       if (resetTimerRef.current !== undefined) {
         window.clearTimeout(resetTimerRef.current);
       }
+      if (copyTimerRef.current !== undefined) {
+        window.clearTimeout(copyTimerRef.current);
+      }
       abortControllerRef.current?.abort();
     };
   }, []);
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_DETAILS.phoneDisplay);
+      setPhoneCopied(true);
+      if (copyTimerRef.current !== undefined) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setPhoneCopied(false);
+      }, 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   const onSubmit = async (values: ContactFormValues) => {
     abortControllerRef.current?.abort();
@@ -92,7 +112,22 @@ export function ContactSection() {
             <div className="contact-card">
               <i className="fas fa-phone" aria-hidden="true" />
               <h3>Phone</h3>
-              <a href={CONTACT_DETAILS.phoneHref}>{CONTACT_DETAILS.phoneDisplay}</a>
+              <div className="contact-phone-row">
+                <a href={CONTACT_DETAILS.phoneHref}>{CONTACT_DETAILS.phoneDisplay}</a>
+                <button
+                  type="button"
+                  className={`copy-phone-btn${phoneCopied ? ' copied' : ''}`}
+                  onClick={handleCopyPhone}
+                  aria-label={phoneCopied ? 'Phone number copied' : 'Copy phone number'}
+                  title={phoneCopied ? 'Copied!' : 'Copy phone number'}
+                >
+                  <i
+                    className={phoneCopied ? 'fas fa-check' : 'far fa-copy'}
+                    aria-hidden="true"
+                  />
+                  <span>{phoneCopied ? 'Copied!' : 'Copy'}</span>
+                </button>
+              </div>
             </div>
 
             <div className="contact-social">

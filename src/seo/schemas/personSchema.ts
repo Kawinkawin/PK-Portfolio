@@ -56,7 +56,11 @@ export function buildPersonSchema() {
       'Docker',
       'AWS',
     ],
-    sameAs: [SITE_CONFIG.socials.linkedin, SITE_CONFIG.socials.github],
+    sameAs: [
+      SITE_CONFIG.socials.linkedin,
+      SITE_CONFIG.socials.github,
+      SITE_CONFIG.socials.discord,
+    ],
   };
 }
 
