@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('PK Portfolio E2E Verification', () => {
-  test('renders all sections, assets, and interactions cleanly without console or network errors', async ({
+  test('renders all grid sections, assets, and interactions cleanly without console or network errors', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -22,6 +22,25 @@ test.describe('PK Portfolio E2E Verification', () => {
       }
     });
 
+    // Stub external third-party hosts (GTM, Google Fonts, contact endpoint) so E2E is deterministic offline
+    await page.route('**/*', async (route) => {
+      const request = route.request();
+      const url = request.url();
+      if (!url.startsWith('http://127.0.0.1:4173')) {
+        if (request.method() === 'POST') {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({ success: true }),
+          });
+          return;
+        }
+        await route.fulfill({ status: 200, contentType: 'text/plain', body: '' });
+        return;
+      }
+      await route.continue();
+    });
+
     await page.goto('/');
 
     // Primary sections
@@ -35,8 +54,14 @@ test.describe('PK Portfolio E2E Verification', () => {
     await expect(page.locator('#achievements')).toBeVisible();
     await expect(page.locator('#contact')).toBeVisible();
 
-    // Verify 9 certification cards and 3 experience tiles
-    await expect(page.locator('.stack-card')).toHaveCount(9);
+    // Verify immediate, accurate hero stat numbers (no 0-flash)
+    await expect(page.locator('.hero-stat-number').nth(0)).toHaveText('300+');
+    await expect(page.locator('.hero-stat-number').nth(1)).toHaveText('180+');
+    await expect(page.locator('.hero-stat-number').nth(2)).toHaveText('9');
+
+    // Verify 9 credential cards, 9 project cards, and 3 experience tiles
+    await expect(page.locator('.credential-card')).toHaveCount(9);
+    await expect(page.locator('.project-card')).toHaveCount(9);
     await expect(page.locator('.exp-tile')).toHaveCount(3);
 
     // Check horizontal overflow on current viewport
@@ -44,6 +69,14 @@ test.describe('PK Portfolio E2E Verification', () => {
       () => document.documentElement.scrollWidth > window.innerWidth
     );
     expect(hasHorizontalOverflow).toBe(false);
+
+    // Verify above-the-fold Hero primary CTA on Laptop/Desktop viewports
+    const viewport = page.viewportSize();
+    if (viewport && viewport.width >= 1024) {
+      const ctaBox = await page.locator('.hero-actions .btn-primary').boundingBox();
+      expect(ctaBox).not.toBeNull();
+      expect(ctaBox!.y + ctaBox!.height).toBeLessThanOrEqual(viewport.height);
+    }
 
     // Theme toggle persistence
     const themeToggle = page.locator('#themeToggle');
@@ -69,12 +102,13 @@ test.describe('PK Portfolio E2E Verification', () => {
     await page.keyboard.press('Escape');
     await expect(modal).not.toHaveClass(/active/);
 
-    // Projects carousel navigation
-    const dots = page.locator('.carousel-dot');
-    await expect(dots).toHaveCount(9);
-    await expect(dots.nth(0)).toHaveClass(/active/);
-    await page.locator('#projectNext').click();
-    await expect(dots.nth(1)).toHaveClass(/active/);
+    // Projects filter grid interaction
+    const tabs = page.locator('.filter-tab');
+    await expect(tabs).toHaveCount(5);
+    await page.getByRole('tab', { name: /RAG & MCP/i }).click();
+    await expect(page.locator('.project-card')).toHaveCount(2);
+    await page.getByRole('tab', { name: /All Projects/i }).click();
+    await expect(page.locator('.project-card')).toHaveCount(9);
 
     // Back to top button appears after scrolling
     await page.evaluate(() => window.scrollTo(0, 700));

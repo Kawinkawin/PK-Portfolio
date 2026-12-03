@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from 'motion/react';
 import { CONTACT_DETAILS, SOCIAL_LINKS } from '../../config/site';
 import { submitContactMessage } from '../../services/contactService';
 import { trackEvent } from '../../seo';
+import { EASE_IN_OUT, EASE_OUT } from '../../motion/tokens';
+import { AnimatedCheckmark } from '../../components/motion/AnimatedCheckmark';
 import { contactSchema, type ContactFormValues } from './schema';
 import './ContactSection.css';
 
@@ -12,10 +15,12 @@ type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
 export function ContactSection() {
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [submitError, setSubmitError] = useState<string>('');
-  const [phoneCopied, setPhoneCopied] = useState<boolean>(false);
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const resetTimerRef = useRef<number | undefined>(undefined);
   const copyTimerRef = useRef<number | undefined>(undefined);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const reduceMotion = useReducedMotion();
+  const formControls = useAnimationControls();
 
   const {
     register,
@@ -44,18 +49,27 @@ export function ContactSection() {
     };
   }, []);
 
-  const handleCopyPhone = async () => {
+  const handleCopy = async (field: 'email' | 'phone', value: string) => {
     try {
-      await navigator.clipboard.writeText(CONTACT_DETAILS.phoneDisplay);
-      setPhoneCopied(true);
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
       if (copyTimerRef.current !== undefined) {
         window.clearTimeout(copyTimerRef.current);
       }
       copyTimerRef.current = window.setTimeout(() => {
-        setPhoneCopied(false);
+        setCopiedField(null);
       }, 2000);
     } catch {
       // Clipboard API unavailable
+    }
+  };
+
+  const onInvalid = () => {
+    if (!reduceMotion) {
+      void formControls.start({
+        x: [0, -8, 8, -5, 5, 0],
+        transition: { duration: 0.32, ease: EASE_IN_OUT },
+      });
     }
   };
 
@@ -90,174 +104,276 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="contact"
-      aria-label="Contact Kawin P"
+      className="section-band contact-section"
+      aria-label="Contact Kawin Prabhakaran"
       itemScope
       itemType="https://schema.org/ContactPage"
     >
       <div className="container">
-        <div className="section-header">
-          <span className="section-tag">Contact</span>
-          <h2 className="section-title">Let&apos;s Connect</h2>
+        <div className="section-header-bar">
+          <div className="section-heading-group">
+            <span className="section-index" data-tone="emerald">
+              08 / Contact
+            </span>
+            <h2 className="section-title">Direct Contact</h2>
+          </div>
+          <p className="section-lead">
+            Reach out directly for AI/ML engineering roles, technical consulting, or collaboration.
+          </p>
         </div>
 
-        <div className="contact-content">
-          <div className="contact-info">
-            <div className="contact-card">
-              <i className="fas fa-envelope" aria-hidden="true" />
-              <h3>Email</h3>
-              <a href={`mailto:${CONTACT_DETAILS.email}`}>{CONTACT_DETAILS.email}</a>
-            </div>
-
-            <div className="contact-card">
-              <i className="fas fa-phone" aria-hidden="true" />
-              <h3>Phone</h3>
-              <div className="contact-phone-row">
-                <a href={CONTACT_DETAILS.phoneHref}>{CONTACT_DETAILS.phoneDisplay}</a>
-                <button
+        <div className="hairline-grid contact-grid">
+          <div className="contact-info-rail">
+            <div className="hairline-cell contact-channel-cell" data-tone="cobalt">
+              <div className="channel-top">
+                <span className="channel-label">Email</span>
+                <motion.button
                   type="button"
-                  className={`copy-phone-btn${phoneCopied ? ' copied' : ''}`}
-                  onClick={handleCopyPhone}
-                  aria-label={phoneCopied ? 'Phone number copied' : 'Copy phone number'}
-                  title={phoneCopied ? 'Copied!' : 'Copy phone number'}
+                  className={`copy-inline-btn${copiedField === 'email' ? ' copied' : ''}`}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => handleCopy('email', CONTACT_DETAILS.email)}
+                  aria-label={copiedField === 'email' ? 'Email copied' : 'Copy email address'}
                 >
-                  <i
-                    className={phoneCopied ? 'fas fa-check' : 'far fa-copy'}
-                    aria-hidden="true"
-                  />
-                  <span>{phoneCopied ? 'Copied!' : 'Copy'}</span>
-                </button>
+                  <AnimatePresence mode="wait" initial={false}>
+                    {copiedField === 'email' ? (
+                      <motion.span
+                        key="copied"
+                        className="copy-btn-inner"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.14, ease: EASE_OUT }}
+                      >
+                        <AnimatedCheckmark />
+                        <span>Copied</span>
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="copy"
+                        className="copy-btn-inner"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.14, ease: EASE_OUT }}
+                      >
+                        <i className="far fa-copy" aria-hidden="true" />
+                        <span>Copy</span>
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
               </div>
+              <a href={`mailto:${CONTACT_DETAILS.email}`} className="channel-value">
+                {CONTACT_DETAILS.email}
+              </a>
             </div>
 
-            <div className="contact-social">
-              {SOCIAL_LINKS.map((link) => {
-                const isPlaceholder = link.href === '#';
-                return (
-                  <a
-                    key={link.id}
-                    href={link.href}
-                    className="social-link"
-                    title={link.label}
-                    aria-label={link.label}
-                    target={isPlaceholder ? undefined : '_blank'}
-                    rel={isPlaceholder ? undefined : 'noopener noreferrer'}
-                    onClick={(event) => {
-                      if (isPlaceholder) {
-                        event.preventDefault();
-                      }
-                    }}
-                  >
-                    <i className={link.iconClass} aria-hidden="true" />
-                  </a>
-                );
-              })}
+            <div className="hairline-cell contact-channel-cell" data-tone="emerald">
+              <div className="channel-top">
+                <span className="channel-label">Phone</span>
+                <motion.button
+                  type="button"
+                  className={`copy-inline-btn${copiedField === 'phone' ? ' copied' : ''}`}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => handleCopy('phone', CONTACT_DETAILS.phoneDisplay)}
+                  aria-label={copiedField === 'phone' ? 'Phone number copied' : 'Copy phone number'}
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {copiedField === 'phone' ? (
+                      <motion.span
+                        key="copied"
+                        className="copy-btn-inner"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.14, ease: EASE_OUT }}
+                      >
+                        <AnimatedCheckmark />
+                        <span>Copied</span>
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="copy"
+                        className="copy-btn-inner"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.14, ease: EASE_OUT }}
+                      >
+                        <i className="far fa-copy" aria-hidden="true" />
+                        <span>Copy</span>
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+              </div>
+              <a href={CONTACT_DETAILS.phoneHref} className="channel-value channel-phone">
+                {CONTACT_DETAILS.phoneDisplay}
+              </a>
+            </div>
+
+            <div className="hairline-cell contact-socials-cell">
+              <span className="channel-label">Profiles</span>
+              <div className="contact-social-list">
+                {SOCIAL_LINKS.map((link, idx) => {
+                  const tones = ['violet', 'cobalt', 'coral'] as const;
+                  const tone = tones[idx % tones.length];
+                  return (
+                    <a
+                      key={link.id}
+                      data-tone={tone}
+                      href={link.href}
+                      className="social-row-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${link.label} (${link.handle})`}
+                    >
+                      <span className="social-row-left">
+                        <i className={link.iconClass} aria-hidden="true" />
+                        <span className="social-row-name">{link.label}</span>
+                      </span>
+                      <span className="social-row-right">
+                        <span className="social-row-handle">{link.handle}</span>
+                        <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" />
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          <form
-            className="contact-form"
+          <motion.form
+            className="hairline-cell contact-form"
             id="contactForm"
             noValidate
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleSubmit(onSubmit, onInvalid)}
+            animate={formControls}
           >
-            <div className="form-group">
-              <input
-                type="text"
-                id="name"
-                placeholder=" "
-                autoComplete="name"
-                aria-invalid={Boolean(errors.name)}
-                {...register('name')}
-              />
-              <label htmlFor="name">Your Name</label>
-              {errors.name && (
-                <span className="form-error" role="alert">
-                  {errors.name.message}
-                </span>
-              )}
+            <div className="form-header">
+              <h3 className="form-title">Send a Message</h3>
+              <p className="form-required-note">All fields are required.</p>
             </div>
 
-            <div className="form-group">
-              <input
-                type="email"
-                id="email"
-                placeholder=" "
-                autoComplete="email"
-                aria-invalid={Boolean(errors.email)}
-                {...register('email')}
-              />
-              <label htmlFor="email">Your Email</label>
-              {errors.email && (
-                <span className="form-error" role="alert">
-                  {errors.email.message}
-                </span>
-              )}
+            <div className="form-row-two">
+              <div className="form-field">
+                <label htmlFor="name" className="field-label">
+                  Your Name <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  className={`field-input${errors.name ? ' is-error' : ''}`}
+                  placeholder="Jane Doe"
+                  autoComplete="name"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
+                  {...register('name')}
+                />
+                {errors.name && (
+                  <span id="name-error" className="form-error" role="alert">
+                    {errors.name.message}
+                  </span>
+                )}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="email" className="field-label">
+                  Your Email <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  className={`field-input${errors.email ? ' is-error' : ''}`}
+                  placeholder="you@company.com"
+                  autoComplete="email"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  {...register('email')}
+                />
+                {errors.email && (
+                  <span id="email-error" className="form-error" role="alert">
+                    {errors.email.message}
+                  </span>
+                )}
+              </div>
             </div>
 
-            <div className="form-group">
+            <div className="form-field">
+              <label htmlFor="phone" className="field-label">
+                Your Mobile Number <span aria-hidden="true">*</span>
+              </label>
               <input
                 type="tel"
                 id="phone"
-                placeholder=" "
+                className={`field-input${errors.phone ? ' is-error' : ''}`}
+                placeholder="+91 98765 43210"
                 autoComplete="tel"
                 aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? 'phone-error' : undefined}
                 {...register('phone')}
               />
-              <label htmlFor="phone">Your Mobile Number</label>
               {errors.phone && (
-                <span className="form-error" role="alert">
+                <span id="phone-error" className="form-error" role="alert">
                   {errors.phone.message}
                 </span>
               )}
             </div>
 
-            <div className="form-group">
+            <div className="form-field">
+              <label htmlFor="message" className="field-label">
+                Your Message <span aria-hidden="true">*</span>
+              </label>
               <textarea
                 id="message"
-                placeholder=" "
+                rows={4}
+                className={`field-input field-textarea${errors.message ? ' is-error' : ''}`}
+                placeholder="Share project details, role scope, or timeline."
                 aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'message-error' : undefined}
                 {...register('message')}
               />
-              <label htmlFor="message">Your Message</label>
               {errors.message && (
-                <span className="form-error" role="alert">
+                <span id="message-error" className="form-error" role="alert">
                   {errors.message.message}
                 </span>
               )}
             </div>
 
-            <button
-              type="submit"
-              className={`btn btn-primary btn-full${status === 'sent' ? ' btn-sent' : ''}`}
-              disabled={status === 'sending' || status === 'sent'}
-            >
-              {status === 'sending' && (
-                <>
-                  <i className="fas fa-spinner fa-spin" aria-hidden="true" />
-                  <span>Sending...</span>
-                </>
-              )}
-              {status === 'sent' && (
-                <>
-                  <i className="fas fa-check" aria-hidden="true" />
-                  <span>Message Sent!</span>
-                </>
-              )}
-              {(status === 'idle' || status === 'error') && (
-                <>
-                  <span>Send Message</span>
-                  <i className="fas fa-paper-plane" aria-hidden="true" />
-                </>
-              )}
-            </button>
+            <div className="form-submit-row">
+              <motion.button
+                type="submit"
+                className={`btn btn-primary btn-full${status === 'sent' ? ' btn-sent' : ''}`}
+                disabled={status === 'sending' || status === 'sent'}
+                whileTap={{ scale: 0.985 }}
+              >
+                {status === 'sending' && (
+                  <>
+                    <i className="fas fa-spinner fa-spin" aria-hidden="true" />
+                    <span>Sending...</span>
+                  </>
+                )}
+                {status === 'sent' && (
+                  <>
+                    <AnimatedCheckmark />
+                    <span>Message Sent!</span>
+                  </>
+                )}
+                {(status === 'idle' || status === 'error') && (
+                  <>
+                    <span>Send Message</span>
+                    <i className="fas fa-paper-plane" aria-hidden="true" />
+                  </>
+                )}
+              </motion.button>
 
-            {status === 'error' && submitError && (
-              <p className="form-submit-error" role="alert">
-                {submitError}
-              </p>
-            )}
-          </form>
+              {status === 'error' && submitError && (
+                <p className="form-submit-error" role="alert">
+                  {submitError}
+                </p>
+              )}
+            </div>
+          </motion.form>
         </div>
       </div>
     </section>

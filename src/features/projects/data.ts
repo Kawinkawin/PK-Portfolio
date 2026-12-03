@@ -7,7 +7,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'RAG Systems',
     featured: true,
     description:
-      'Enterprise Knowledge Assistant using Retrieval-Augmented Generation for site engineers querying SOPs and technical manuals.',
+      'Retrieval-augmented knowledge assistant that helps site engineers query SOPs and technical manuals with grounded citations.',
     iconClass: 'fas fa-book-open',
     variant: 'default',
     demoUrl: '#',
@@ -16,29 +16,28 @@ export const PROJECTS: ProjectItem[] = [
     caseStudy: {
       positioning: 'Enterprise Knowledge Assistant using Retrieval-Augmented Generation',
       problem:
-        'Site engineers need fast, accurate access to Standard Operating Procedures (SOPs) and technical manuals. Manually searching through large operational documents is time-consuming and error-prone.',
+        'Site engineers need fast, accurate answers from Standard Operating Procedures (SOPs) and technical manuals. Searching large operational PDFs by hand slows field work and risks skipped steps.',
       solution:
-        'Developed a RAG-based application that enables site engineers to ask natural-language questions and receive contextually grounded answers backed by relevant technical documentation.',
+        'Built a RAG application that retrieves relevant procedure chunks via vector search and grounds LLM answers directly in approved documentation.',
       architectureSteps: [
         'Technical Documentation & SOPs',
         'Document Processing & Text Chunking',
         'Embedding Generation & Vector Search',
-        'User Query → Similarity Retrieval',
+        'User Query -> Similarity Retrieval',
         'Context Construction & Prompt Engineering',
         'LLM Generation & Response Validation',
         'Grounded Answer / Out-of-Scope Fallback',
       ],
       implementation: [
         'Document ingestion pipeline with text chunking and embedding generation for semantic retrieval.',
-        'Context construction and prompt engineering to ground LLM responses strictly in retrieved documentation.',
-        'Response validation, out-of-scope query detection, and fallback mechanisms to reduce unsupported answers.',
+        'Context construction and prompt rules that constrain LLM responses to retrieved documentation.',
+        'Response validation, out-of-scope query detection, and fallback handling to reduce unsupported answers.',
       ],
       challenges:
-        'Balancing chunk size and retrieval overlap so technical procedures retain their step-by-step context without exceeding prompt context limits.',
-      limitations:
-        'Internal enterprise deployment; public repository and live demo are not available.',
+        'Tuning chunk size and overlap so multi-step technical procedures stay intact without exceeding prompt context limits.',
+      limitations: 'Internal enterprise deployment; source repository and live demo are private.',
       futureImprovements:
-        'Automated retrieval evaluation benchmarks, hybrid keyword + vector search, and citation highlighting.',
+        'Automated retrieval evaluation benchmarks, hybrid keyword + vector search, and inline citation highlighting.',
     },
   },
   {
@@ -47,37 +46,36 @@ export const PROJECTS: ProjectItem[] = [
     category: 'MCP Integration',
     featured: true,
     description:
-      'Experimental AI-powered project management integration using the Model Context Protocol (MCP) and Python MCP SDK.',
+      'Experimental Python MCP server exposing self-hosted Plane REST endpoints as structured tools for AI clients.',
     iconClass: 'fas fa-cubes',
     variant: 'default',
     demoUrl: '#',
     codeUrl: '#',
     techStack: ['Python', 'Model Context Protocol', 'Python MCP SDK', 'Asyncio', 'REST APIs'],
     caseStudy: {
-      positioning:
-        'Experimental AI-Powered Project Management Integration using Model Context Protocol',
+      positioning: 'Project Management Tool Harness via Model Context Protocol',
       problem:
-        'Interacting with self-hosted project management environments (Plane) across multiple endpoints requires manual navigation or custom one-off scripts.',
+        'Managing issues and workspaces in a self-hosted Plane instance across multiple REST endpoints requires repetitive manual steps or brittle one-off scripts.',
       solution:
-        'Experimented with building an MCP harness in Python that exposes Plane REST API operations as structured MCP tools for AI applications.',
+        'Built an experimental MCP server in Python that wraps Plane REST API endpoints as typed, schema-validated MCP tools.',
       architectureSteps: [
-        'User → AI Application / MCP Client',
+        'User -> AI Application / MCP Client',
         'MCP Server (Python MCP SDK)',
         'Registered Tools & Asyncio Handlers',
-        'Plane REST API → Self-Hosted Plane Instance',
-        'Structured Tool Response → AI Application',
+        'Plane REST API -> Self-Hosted Plane Instance',
+        'Structured Tool Response -> AI Application',
       ],
       implementation: [
-        'Built an experimental MCP server using the Python MCP SDK and asynchronous Python (Asyncio).',
-        'Registered structured tools wrapping Plane REST API endpoints with error handling for API failures.',
-        'Tested MCP client-server tool invocation for AI-assisted project management workflows.',
+        'Built an MCP server using the Python MCP SDK and asynchronous Python (Asyncio).',
+        'Wrapped Plane REST API endpoints as structured tools with explicit failure handling.',
+        'Tested client-server MCP tool calls across project management workflows.',
       ],
       challenges:
-        'Designing clean tool schemas and handling asynchronous REST API errors gracefully within MCP tool responses.',
+        'Designing clear tool schemas and returning predictable error payloads when upstream REST calls fail.',
       limitations:
-        'Experimental implementation only — not claimed as production-ready or a fully autonomous agent.',
+        'Experimental build only — not claimed as production-ready or a fully autonomous agent.',
       futureImprovements:
-        'Expanded tool coverage, stricter input/output validation, and automated integration tests.',
+        'Broader endpoint coverage, stricter input/output schema validation, and automated integration tests.',
     },
   },
   {
@@ -86,18 +84,18 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Backend Development',
     featured: true,
     description:
-      'Internal workflow automation platform for candidate registration, LMS user creation, assessment assignment, and result retrieval.',
+      'Internal automation platform handling candidate registration, LMS user provisioning, assessment assignment, and score retrieval.',
     iconClass: 'fas fa-cogs',
     variant: 'default',
     demoUrl: '#',
     codeUrl: '#',
     techStack: ['Python', 'REST APIs', 'SQL', 'Workflow Automation', 'Backend'],
     caseStudy: {
-      positioning: 'Automated LMS Integration and Candidate Assessment Management Platform',
+      positioning: 'Automated LMS Integration and Candidate Assessment Portal',
       problem:
-        'Manual candidate registration, LMS account creation, assessment allocation, and result tracking involve repetitive administrative steps.',
+        'Manual candidate registration, LMS account creation, test allocation, and score collection create repetitive administrative bottlenecks.',
       solution:
-        'Developed an internal portal that collects candidate information and automates registration, assessment assignment, and result retrieval via LMS REST APIs.',
+        'Built an internal Python portal that collects candidate records and automates account creation, test assignment, and result syncing over LMS REST APIs.',
       architectureSteps: [
         'Candidate Form Collection',
         'Python Backend Validation & Database Storage',
@@ -106,12 +104,12 @@ export const PROJECTS: ProjectItem[] = [
         'Result Retrieval & Evaluation Display',
       ],
       implementation: [
-        'Candidate form collection and profile management backed by relational database storage.',
-        'Automated LMS user creation and assessment allocation through REST API integration.',
-        'Result retrieval and structured evaluation display for internal reviewers.',
+        'Candidate intake forms and profile management backed by relational SQL storage.',
+        'Automated LMS user provisioning and assessment allocation over REST APIs.',
+        'Score retrieval and evaluation summaries for internal reviewers.',
       ],
       challenges:
-        'Synchronizing local candidate records with external LMS API state and handling partial failures during multi-step registration.',
+        'Keeping local candidate records synchronized with external LMS API state when multi-step provisioning fails mid-flight.',
       limitations: 'Internal organizational tool; source code and live URL are private.',
       futureImprovements: 'Retry queues for failed API calls and role-based audit logging.',
     },
@@ -122,7 +120,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Generative AI',
     featured: true,
     description:
-      'AI-enabled doctor–patient consultation platform built with Python, Flask, MySQL, Hugging Face Transformers, and RBAC.',
+      'Doctor-patient consultation platform built with Python, Flask, MySQL, Hugging Face Transformers, translation APIs, and RBAC.',
     iconClass: 'fas fa-heartbeat',
     variant: 'healthcare',
     demoUrl: '#',
@@ -137,11 +135,11 @@ export const PROJECTS: ProjectItem[] = [
       'RBAC',
     ],
     caseStudy: {
-      positioning: 'AI-Enabled Doctor–Patient Consultation Platform',
+      positioning: 'Doctor-Patient Consultation Platform with Multilingual AI Support',
       problem:
-        'Patients and doctors need structured consultation workflows, multilingual communication, and context-aware assistance without losing human clinical oversight.',
+        'Clinicians and patients need structured consultation workflows, multilingual communication, and context-aware assistance without removing clinical oversight.',
       solution:
-        'Built a Flask and MySQL healthcare application with Role-Based Access Control (RBAC), appointment scheduling, multilingual translation, and specialty-aware AI assistance.',
+        'Built a Flask and MySQL healthcare web app with Role-Based Access Control (RBAC), appointment scheduling, multilingual translation, and specialty-aware AI support.',
       architectureSteps: [
         'Doctor / Patient Registration (RBAC)',
         'Consultation & Patient History Context',
@@ -150,16 +148,16 @@ export const PROJECTS: ProjectItem[] = [
         'Pharmacy & Follow-Up Reminder Workflows',
       ],
       implementation: [
-        'Implemented doctor and patient registration with Role-Based Access Control (RBAC).',
-        'Integrated Hugging Face Transformers for specialty-aware AI assistance alongside patient history context.',
-        'Added Google Cloud Translation API for multilingual support, appointment scheduling, and Docker containerization.',
+        'Doctor and patient accounts protected by Role-Based Access Control (RBAC).',
+        'Specialty-aware AI responses using Hugging Face Transformers grounded in patient history.',
+        'Google Cloud Translation API integration, appointment scheduling, and Docker packaging.',
       ],
       challenges:
-        'Ensuring AI-generated healthcare information remains strictly assistive with clear human-in-the-loop doctor oversight.',
+        'Keeping AI-generated healthcare summaries strictly assistive so clinicians retain final judgment.',
       limitations:
-        'AI outputs are informational only and require clinical verification; full HIPAA-grade encryption and audit trails are future improvements.',
+        'AI outputs are informational only and require clinical verification; HIPAA-grade field encryption and full audit trails remain future work.',
       futureImprovements:
-        'End-to-end field-level encryption, comprehensive audit logging, and clinician feedback loops.',
+        'Field-level encryption, clinician feedback loops, and structured audit logging.',
     },
   },
   {
@@ -167,7 +165,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Market Mind AI',
     category: 'Machine Learning',
     description:
-      'Intelligent stock market assistant combining LLM-driven RAG pipelines, LSTM forecasting, and CNN-based diagnostic analysis.',
+      'Stock market analysis app combining LLM-driven RAG pipelines, LSTM price forecasting, and CNN chart diagnostics.',
     iconClass: 'fas fa-chart-line',
     variant: 'default',
     demoUrl: 'https://github.com/Kawinkawin/Market-Mind.AI',
@@ -179,7 +177,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'AI Speech Therapy Game',
     category: 'Machine Learning',
     description:
-      'Interactive AI-powered speech therapy game with personalized exercises, real-time feedback, and gamified progress tracking.',
+      'Interactive speech therapy game pairing targeted pronunciation exercises with real-time audio feedback and progress tracking.',
     iconClass: 'fas fa-gamepad',
     variant: 'speech',
     demoUrl: 'https://github.com/Kawinkawin/AI-Speech-Therapy-Game',
@@ -191,7 +189,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Surveillance System using Vision Transformers',
     category: 'Computer Vision',
     description:
-      'Real-time object detection and activity monitoring in video streams using Vision Transformers (ViT) and PyTorch.',
+      'Real-time object detection and activity monitoring in video streams built with Vision Transformers (ViT) and PyTorch.',
     iconClass: 'fas fa-video',
     variant: 'vision',
     demoUrl: 'https://github.com/Kawinkawin/Surveillance-Using-Vision-Transformers',
@@ -203,7 +201,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Dream-PDF',
     category: 'Generative AI',
     description:
-      'AI-driven PDF application using BERT for sentiment analysis and RVC model for voice generation across Flutter and React.',
+      'Cross-platform PDF reader using BERT for sentiment analysis and RVC voice models for expressive audio narration.',
     iconClass: 'fas fa-file-pdf',
     variant: 'pdf',
     demoUrl: '#',
@@ -215,7 +213,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Text-Summarizer',
     category: 'Generative AI',
     description:
-      'Web-based text summarization application powered by the T5 Transformer model with a Flask backend and Streamlit frontend.',
+      'Web summarization app built with the T5 Transformer model, a Flask API backend, and a Streamlit UI.',
     iconClass: 'fas fa-file-alt',
     variant: 'text-summarizer',
     demoUrl: '#',

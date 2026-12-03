@@ -7,14 +7,18 @@ export function NotFoundPage() {
     <>
       <SEOHead {...SEO_CONFIG.notFound} />
       <section className="not-found-section">
-        <div className="not-found-card">
-          <span className="not-found-code">404</span>
-          <h1>Page Not Found</h1>
-          <p>The page you requested does not exist or may have been moved.</p>
-          <Link to="/" className="btn btn-primary">
-            <i className="fas fa-arrow-left" aria-hidden="true" />
-            <span>Back to Portfolio</span>
-          </Link>
+        <div className="container">
+          <div className="hairline-grid not-found-grid">
+            <div className="hairline-cell not-found-card">
+              <span className="not-found-code">404</span>
+              <h1>Page Not Found</h1>
+              <p>The page you requested does not exist or may have been moved.</p>
+              <Link to="/" className="btn btn-primary">
+                <i className="fas fa-arrow-left" aria-hidden="true" />
+                <span>Back to Portfolio</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

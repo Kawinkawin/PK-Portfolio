@@ -37,6 +37,7 @@ AI/ML Engineer focused on building practical AI-powered applications, LLM-integr
 - [Contact Me](mailto:kawinprabha08@gmail.com)
 - [GitHub](https://github.com/Kawinkawin)
 - [LinkedIn](https://www.linkedin.com/in/kawinprabhakaran/)
+- [Discord](https://discord.com/users/1577279392571199539)
 
 ### Key Stats
 - **300+** LeetCode Problems

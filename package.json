@@ -17,8 +17,12 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.17",
+    "@astryxdesign/theme-neutral": "^0.7.17",
     "@fortawesome/fontawesome-free": "^6.7.2",
     "@hookform/resolvers": "^5.0.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "motion": "^14.14.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-helmet-async": "^3.2.0",
@@ -27,6 +31,7 @@
     "zod": "^3.24.4"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.17",
     "@eslint/js": "^9.25.1",
     "@playwright/test": "^1.52.0",
     "@testing-library/jest-dom": "^6.6.3",

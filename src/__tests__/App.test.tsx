@@ -59,18 +59,44 @@ describe('PK Portfolio React Application', () => {
     expect(dialog).not.toHaveClass('active');
   });
 
-  it('navigates projects carousel using next button and dot indicators', async () => {
+  it('switches stages in the Hero interactive architecture pipeline', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const dots = screen.getAllByRole('tab', { name: /Go to slide/i });
-    expect(dots).toHaveLength(9);
-    expect(dots[0]).toHaveClass('active');
+    const pipelineTablist = screen.getByRole('tablist', { name: /Pipeline stages/i });
+    const stages = within(pipelineTablist).getAllByRole('tab');
+    expect(stages).toHaveLength(3);
+    expect(stages[1]).toHaveAttribute('aria-selected', 'true');
 
-    const nextBtn = screen.getByRole('button', { name: /Next project/i });
-    await user.click(nextBtn);
+    await user.click(stages[0]);
+    expect(stages[0]).toHaveAttribute('aria-selected', 'true');
+    expect(
+      await screen.findByText(/SOP chunking, embeddings, and indexed vector retrieval\./i)
+    ).toBeInTheDocument();
+  });
 
-    expect(dots[1]).toHaveClass('active');
+  it('filters projects across the architectural grid tabs', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const projectTablist = screen.getByRole('tablist', { name: /Filter projects by domain/i });
+    const tabs = within(projectTablist).getAllByRole('tab');
+    expect(tabs).toHaveLength(5);
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('link', { name: /^Enterprise RAG Assistant$/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Arogyam\.ai$/i })).toBeInTheDocument();
+
+    const ragTab = within(projectTablist).getByRole('tab', { name: /RAG & MCP/i });
+    await user.click(ragTab);
+
+    expect(ragTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('link', { name: /^Enterprise RAG Assistant$/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /^MCP-Based Plane Integration$/i })
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole('link', { name: /^Arogyam\.ai$/i })).not.toBeInTheDocument();
+    });
   });
 
   it('validates contact form fields and submits valid message', async () => {

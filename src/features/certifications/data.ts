@@ -8,7 +8,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     organization: 'Udemy',
     title: 'Mastering Data Structures & Algorithms in C/C++',
     description:
-      'Comprehensive mastery of DSA concepts including trees, graphs, dynamic programming, and algorithmic complexity analysis.',
+      'Covers trees, graphs, dynamic programming, recursion, and time-space complexity analysis in C and C++.',
     iconClass: 'fas fa-code',
     tags: ['C++', 'Algorithms', 'Competitive Programming'],
   },
@@ -19,7 +19,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     organization: 'HackerRank',
     title: 'Structured Query Language (SQL)',
     description:
-      'Advanced SQL proficiency including complex queries, database optimization, and efficient data manipulation techniques.',
+      'Covers multi-table joins, aggregations, window functions, and relational query tuning.',
     iconClass: 'fas fa-database',
     tags: ['MySQL', 'PostgreSQL', 'Query Optimization'],
   },
@@ -30,7 +30,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     organization: 'Amazon',
     title: 'AWS Cloud Practitioner',
     description:
-      'Validated cloud fluency and foundational AWS knowledge including core services, security, architecture, and pricing.',
+      'Covers core AWS compute and storage services (EC2, S3), IAM security controls, and cloud pricing.',
     iconClass: 'fab fa-aws',
     tags: ['EC2', 'S3', 'Cloud Security'],
   },
@@ -41,7 +41,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     organization: 'IBM SkillsBuild',
     title: 'Data Fundamentals',
     description:
-      'Foundation in data concepts, data lifecycle, and essential data analysis techniques for modern data-driven decision making.',
+      'Covers the data lifecycle, exploratory analysis, and visual reporting fundamentals.',
     iconClass: 'fas fa-database',
     tags: ['Data Analysis', 'IBM Watson', 'Visualization'],
   },
@@ -52,7 +52,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     organization: 'NPTEL (IIT Kanpur)',
     title: 'Cloud Computing & Distributed Systems',
     description:
-      'In-depth understanding of cloud architectures, distributed computing paradigms, and scalable system design principles.',
+      'Covers cloud service models, distributed computing concepts, and fault-tolerant system design.',
     iconClass: 'fas fa-cloud',
     tags: ['AWS', 'Distributed Systems', 'Scalability'],
   },
@@ -63,7 +63,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     organization: 'IIT Kanpur',
     title: 'Advanced Algorithmic Trading & Portfolio Management',
     description:
-      'Comprehensive certification covering quantitative trading strategies, portfolio optimization, and risk management techniques using Python and financial modeling.',
+      'Covers quantitative trading strategies, portfolio allocation, and financial risk modeling in Python.',
     iconClass: 'fas fa-university',
     tags: ['Quantitative Finance', 'Python', 'Risk Management'],
   },
@@ -73,7 +73,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: '2025',
     organization: 'Databricks',
     title: 'Academy Accreditation - Generative AI Fundamentals',
-    description: 'Issued in January 2025 (Expires Jan 2027).',
+    description: 'Issued January 2025 (Expires Jan 2027).',
     iconClass: 'fas fa-brain',
     tags: ['Artificial Intelligence', 'Generative AI', 'LLMs'],
     credentialUrl:
@@ -85,7 +85,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: '2026',
     organization: 'HP LIFE',
     title: 'AI for Business Professionals',
-    description: 'Earned in February 2026.',
+    description: 'Earned February 2026.',
     iconClass: 'fas fa-briefcase',
     tags: ['AI Strategy', 'Business Automation', 'Digital Transformation'],
     credentialUrl: 'https://www.life-global.org/certificate/a0256290-3b3a-4665-b37b-24b0979dc609',
@@ -96,7 +96,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: '2026',
     organization: 'IBM',
     title: 'Python for Data Science',
-    description: 'Earned in March 2026.',
+    description: 'Earned March 2026.',
     iconClass: 'fab fa-python',
     tags: ['Data Analysis', 'Data Modeling', 'Python'],
     credentialUrl: 'https://www.credly.com/badges/8fe5f87b-83d9-4106-8b1b-c876b91b6517/public_url',

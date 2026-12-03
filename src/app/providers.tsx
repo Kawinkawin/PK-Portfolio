@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
+import { MotionConfig } from 'motion/react';
 import { ErrorBoundary } from '../components/common/ErrorBoundary';
 import { ThemeProvider } from '../context/ThemeContext';
 
@@ -11,7 +12,9 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <HelmetProvider>
       <ErrorBoundary>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        </ThemeProvider>
       </ErrorBoundary>
     </HelmetProvider>
   );

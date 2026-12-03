@@ -1,329 +1,237 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { PROJECTS } from './data';
 import type { ProjectItem } from './types';
+import {
+  EASE_OUT,
+  LAYOUT_FLOW_SPRING,
+  PROJECT_CARD_VARIANTS,
+  SPRING_SNAPPY,
+} from '../../motion/tokens';
+import { ProjectSchematic } from '../../components/motion/ProjectSchematic';
 import './ProjectsSection.css';
 
-function getVisibleCount(): number {
-  if (typeof window === 'undefined') return 3;
-  const w = window.innerWidth;
-  if (w <= 768) return 1;
-  if (w <= 1024) return 2;
-  return 3;
+type FilterId = 'all' | 'rag-mcp' | 'genai' | 'ml-vision' | 'backend';
+
+interface FilterOption {
+  id: FilterId;
+  label: string;
+}
+
+const FILTERS: FilterOption[] = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'rag-mcp', label: 'RAG & MCP' },
+  { id: 'genai', label: 'Generative AI' },
+  { id: 'ml-vision', label: 'ML & Vision' },
+  { id: 'backend', label: 'Backend' },
+];
+
+const PROJECT_TONE_MAP: Record<
+  string,
+  'cobalt' | 'violet' | 'cyan' | 'emerald' | 'amber' | 'coral'
+> = {
+  'enterprise-rag-assistant': 'cobalt',
+  'mcp-plane-integration': 'violet',
+  'lms-automation-portal': 'cyan',
+  'arogyam-ai': 'emerald',
+  'market-mind-ai': 'amber',
+  'ai-speech-therapy-game': 'coral',
+  'surveillance-vit': 'emerald',
+  'dream-pdf': 'coral',
+  'text-summarizer': 'violet',
+};
+
+function matchesFilter(project: ProjectItem, filter: FilterId): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'rag-mcp') {
+    return project.category === 'RAG Systems' || project.category === 'MCP Integration';
+  }
+  if (filter === 'genai') {
+    return project.category === 'Generative AI';
+  }
+  if (filter === 'ml-vision') {
+    return project.category === 'Machine Learning' || project.category === 'Computer Vision';
+  }
+  return project.category === 'Backend Development';
 }
 
 interface ProjectCardProps {
   project: ProjectItem;
-  isClone?: boolean;
-  cardRef?: (el: HTMLElement | null) => void;
+  index: number;
 }
 
-function ProjectCard({ project, isClone = false, cardRef }: ProjectCardProps) {
-  const placeholderClass =
-    project.variant === 'default'
-      ? 'project-placeholder'
-      : `project-placeholder ${project.variant}`;
-
-  const renderActionLink = (url: string, title: string, iconClass: string) => {
-    if (url === '#') {
-      return null;
-    }
-    return (
-      <a
-        href={url}
-        className="project-link"
-        title={title}
-        aria-label={`${project.title} - ${title}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={isClone ? -1 : undefined}
-      >
-        <i className={iconClass} aria-hidden="true" />
-      </a>
-    );
-  };
+function ProjectCard({ project, index }: ProjectCardProps) {
+  const [isActive, setIsActive] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const hasRealCode = project.codeUrl !== '#';
+  const hasRealDemo = project.demoUrl !== '#' && project.demoUrl !== project.codeUrl;
+  const tone = PROJECT_TONE_MAP[project.id] ?? 'cobalt';
 
   return (
-    <article
-      ref={cardRef}
-      className={`project-card${isClone ? ' clone' : ''}`}
-      aria-hidden={isClone ? 'true' : undefined}
+    <motion.article
+      layout
+      custom={index}
+      data-tone={tone}
+      variants={PROJECT_CARD_VARIANTS}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      whileHover={
+        reduceMotion ? undefined : { y: -3, transition: { duration: 0.22, ease: EASE_OUT } }
+      }
+      transition={{ layout: LAYOUT_FLOW_SPRING }}
+      className="hairline-cell project-card"
+      onMouseEnter={() => setIsActive(true)}
+      onMouseLeave={() => setIsActive(false)}
+      onFocus={() => setIsActive(true)}
+      onBlur={() => setIsActive(false)}
     >
-      <div className="project-image">
-        <div className={placeholderClass}>
-          <i className={project.iconClass} aria-hidden="true" />
-        </div>
-        <div className="project-overlay">
-          <div className="project-links">
-            {renderActionLink(project.demoUrl, 'View Demo', 'fas fa-external-link-alt')}
-            {renderActionLink(project.codeUrl, 'View Code', 'fab fa-github')}
-          </div>
-        </div>
+      <div className="project-tone-bar" aria-hidden="true" />
+
+      <div className="project-card-top">
+        <span className="project-index">0{index + 1}</span>
+        <span className="project-category">{project.category}</span>
+      </div>
+
+      <div className="project-visual-band" aria-hidden="true">
+        <ProjectSchematic projectId={project.id} active={isActive} />
+        <span className="project-visual-tag">
+          {project.caseStudy ? 'Architecture Case Study' : 'Engineering Build'}
+        </span>
       </div>
 
       <div className="project-content">
-        <span
-          style={{
-            display: 'inline-block',
-            fontSize: '0.75rem',
-            fontWeight: 600,
-            color: 'var(--accent-primary)',
-            marginBottom: '6px',
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-          }}
-        >
-          {project.category}
-        </span>
-        <h3>
-          <Link
-            to={`/projects/${project.id}`}
-            tabIndex={isClone ? -1 : undefined}
-            style={{ color: 'inherit', textDecoration: 'none' }}
-          >
-            {project.title}
-          </Link>
+        <h3 className="project-title">
+          <Link to={`/projects/${project.id}`}>{project.title}</Link>
         </h3>
-        <p>{project.description}</p>
+        <p className="project-desc">{project.description}</p>
+
         <div className="project-tech">
-          {project.techStack.map((tech) => (
-            <span key={tech}>{tech}</span>
+          {project.techStack.slice(0, 4).map((tech) => (
+            <span key={tech} className="chip-tag">
+              {tech}
+            </span>
           ))}
+          {project.techStack.length > 4 && (
+            <span className="chip-tag">+{project.techStack.length - 4}</span>
+          )}
         </div>
-        <div style={{ marginTop: '14px' }}>
-          <Link
-            to={`/projects/${project.id}`}
-            tabIndex={isClone ? -1 : undefined}
-            style={{
-              fontSize: '0.88rem',
-              fontWeight: 600,
-              color: 'var(--accent-primary)',
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-            }}
-          >
+
+        <div className="project-footer">
+          <Link to={`/projects/${project.id}`} className="project-case-link">
             <span>View Case Study</span>
             <i className="fas fa-arrow-right" aria-hidden="true" />
           </Link>
+
+          {(hasRealCode || hasRealDemo) && (
+            <div className="project-external-links">
+              {hasRealCode && (
+                <a
+                  href={project.codeUrl}
+                  className="project-ext-btn"
+                  aria-label={`${project.title} source on GitHub`}
+                  title="Source on GitHub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className="fab fa-github" aria-hidden="true" />
+                </a>
+              )}
+              {hasRealDemo && (
+                <a
+                  href={project.demoUrl}
+                  className="project-ext-btn"
+                  aria-label={`${project.title} live demo`}
+                  title="Live Demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className="fas fa-external-link-alt" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
 export function ProjectsSection() {
-  const originalCount = PROJECTS.length;
-  const [visibleCount, setVisibleCount] = useState<number>(getVisibleCount);
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
-  const [instantMove, setInstantMove] = useState<boolean>(true);
-  const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [translatePx, setTranslatePx] = useState<number>(0);
+  const [activeFilter, setActiveFilter] = useState<FilterId>('all');
 
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const firstOriginalCardRef = useRef<HTMLElement | null>(null);
-  const touchStartXRef = useRef<number>(0);
-  const transitionTimerRef = useRef<number | undefined>(undefined);
-
-  const setFirstCardRef = useCallback((el: HTMLElement | null) => {
-    firstOriginalCardRef.current = el;
-  }, []);
-
-  const slides = useMemo(() => {
-    const prepend = PROJECTS.slice(-visibleCount).map((p, idx) => ({
-      key: `prepend-${p.id}-${idx}`,
-      project: p,
-      isClone: true,
-      isFirstOriginal: false,
-    }));
-    const originals = PROJECTS.map((p, idx) => ({
-      key: p.id,
-      project: p,
-      isClone: false,
-      isFirstOriginal: idx === 0,
-    }));
-    const append = PROJECTS.slice(0, visibleCount).map((p, idx) => ({
-      key: `append-${p.id}-${idx}`,
-      project: p,
-      isClone: true,
-      isFirstOriginal: false,
-    }));
-    return [...prepend, ...originals, ...append];
-  }, [visibleCount]);
-
-  const computeOffset = useCallback(() => {
-    const cardEl = firstOriginalCardRef.current;
-    const trackEl = trackRef.current;
-    if (!cardEl || !trackEl) return;
-
-    const computedGap = parseFloat(window.getComputedStyle(trackEl).gap || '24');
-    const gapPx = Number.isFinite(computedGap) ? computedGap : 24;
-    const cardWidth = cardEl.offsetWidth;
-    const structuralIndex = currentIndex + visibleCount;
-    setTranslatePx(structuralIndex * (cardWidth + gapPx));
-  }, [currentIndex, visibleCount]);
-
-  useEffect(() => {
-    computeOffset();
-  }, [computeOffset]);
-
-  useEffect(() => {
-    let resizeTimer: number | undefined;
-    const handleResize = () => {
-      if (resizeTimer !== undefined) {
-        window.clearTimeout(resizeTimer);
-      }
-      resizeTimer = window.setTimeout(() => {
-        const nextVisible = getVisibleCount();
-        setInstantMove(true);
-        setVisibleCount((prev) => (prev !== nextVisible ? nextVisible : prev));
-        computeOffset();
-      }, 200);
-    };
-
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      if (resizeTimer !== undefined) {
-        window.clearTimeout(resizeTimer);
-      }
-    };
-  }, [computeOffset]);
-
-  const moveSlide = useCallback(
-    (nextIndex: number) => {
-      if (isTransitioning) return;
-      setInstantMove(false);
-      setIsTransitioning(true);
-      setCurrentIndex(nextIndex);
-
-      if (transitionTimerRef.current !== undefined) {
-        window.clearTimeout(transitionTimerRef.current);
-      }
-
-      transitionTimerRef.current = window.setTimeout(() => {
-        setIsTransitioning(false);
-        if (nextIndex >= originalCount) {
-          setInstantMove(true);
-          setCurrentIndex(0);
-        } else if (nextIndex < 0) {
-          setInstantMove(true);
-          setCurrentIndex(originalCount - 1);
-        }
-      }, 600);
-    },
-    [isTransitioning, originalCount]
+  const filteredProjects = useMemo(
+    () => PROJECTS.filter((project) => matchesFilter(project, activeFilter)),
+    [activeFilter]
   );
 
-  useEffect(() => {
-    return () => {
-      if (transitionTimerRef.current !== undefined) {
-        window.clearTimeout(transitionTimerRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isPaused) return;
-
-    const intervalId = window.setInterval(() => {
-      if (!isTransitioning) {
-        moveSlide(currentIndex + 1);
-      }
-    }, 4000);
-
-    return () => window.clearInterval(intervalId);
-  }, [isPaused, isTransitioning, currentIndex, moveSlide]);
-
-  let activeDotIndex = currentIndex;
-  if (activeDotIndex < 0) activeDotIndex = originalCount - 1;
-  if (activeDotIndex >= originalCount) activeDotIndex = 0;
+  const gridColumns =
+    filteredProjects.length === 1 ? '1' : filteredProjects.length === 2 ? '2' : '3';
 
   return (
     <section
       id="projects"
-      className="projects"
-      aria-label="Kawin P's Featured AI and Web Development Projects"
+      className="section-band projects-section"
+      aria-label="Kawin Prabhakaran Featured AI and Engineering Projects"
     >
       <div className="container">
-        <div className="section-header">
-          <span className="section-tag">Projects</span>
-          <h2 className="section-title">Featured Work</h2>
-        </div>
-
-        <div className="projects-carousel-wrapper">
-          <button
-            type="button"
-            className="carousel-btn carousel-prev"
-            id="projectPrev"
-            aria-label="Previous project"
-            onClick={() => moveSlide(currentIndex - 1)}
-          >
-            <i className="fas fa-chevron-left" aria-hidden="true" />
-          </button>
-
-          <div className="projects-carousel" id="projectsCarousel">
-            <div
-              ref={trackRef}
-              className={`carousel-track${instantMove ? ' no-transition' : ''}`}
-              id="carouselTrack"
-              style={{ transform: `translateX(-${translatePx}px)` }}
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              onTouchStart={(e) => {
-                touchStartXRef.current = e.changedTouches[0].screenX;
-                setIsPaused(true);
-              }}
-              onTouchEnd={(e) => {
-                const touchEndX = e.changedTouches[0].screenX;
-                const diff = touchStartXRef.current - touchEndX;
-                if (Math.abs(diff) > 50 && !isTransitioning) {
-                  moveSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
-                }
-                setIsPaused(false);
-              }}
-            >
-              {slides.map((slide) => (
-                <ProjectCard
-                  key={slide.key}
-                  project={slide.project}
-                  isClone={slide.isClone}
-                  cardRef={slide.isFirstOriginal ? setFirstCardRef : undefined}
-                />
-              ))}
-            </div>
+        <div className="section-header-bar">
+          <div className="section-heading-group">
+            <span className="section-index" data-tone="violet">
+              04 / Selected Work
+            </span>
+            <h2 className="section-title">Featured Work</h2>
           </div>
 
-          <button
-            type="button"
-            className="carousel-btn carousel-next"
-            id="projectNext"
-            aria-label="Next project"
-            onClick={() => moveSlide(currentIndex + 1)}
+          <div
+            className="projects-filter-bar"
+            role="tablist"
+            aria-label="Filter projects by domain"
           >
-            <i className="fas fa-chevron-right" aria-hidden="true" />
-          </button>
+            {FILTERS.map((filter) => {
+              const count = PROJECTS.filter((p) => matchesFilter(p, filter.id)).length;
+              const isSelected = activeFilter === filter.id;
+              return (
+                <motion.button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`filter-tab${isSelected ? ' active' : ''}`}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => setActiveFilter(filter.id)}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="projects-filter-pill"
+                      className="filter-tab-pill"
+                      transition={SPRING_SNAPPY}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="filter-tab-content">
+                    <span>{filter.label}</span>
+                    <span className="filter-count">{count}</span>
+                  </span>
+                </motion.button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="carousel-dots" id="carouselDots" role="tablist" aria-label="Project slides">
-          {PROJECTS.map((project, index) => (
-            <button
-              key={project.id}
-              type="button"
-              role="tab"
-              aria-selected={index === activeDotIndex}
-              className={`carousel-dot${index === activeDotIndex ? ' active' : ''}`}
-              aria-label={`Go to slide ${index + 1}`}
-              onClick={() => {
-                if (!isTransitioning) {
-                  moveSlide(index);
-                }
-              }}
-            />
-          ))}
-        </div>
+        <motion.div
+          layout
+          transition={{ layout: LAYOUT_FLOW_SPRING }}
+          className="hairline-grid projects-grid"
+          data-cols={gridColumns}
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => (
+              <ProjectCard key={project.id} project={project} index={idx} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
