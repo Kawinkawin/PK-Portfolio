@@ -16,26 +16,27 @@ const BASE = SITE_CONFIG.baseUrl;
 /** Per-page SEO metadata — every route must have a unique entry */
 export const SEO_CONFIG = {
   home: {
-    title: 'Kawin P | AI/ML Engineer',
+    title: 'Kawin Prabhakaran | AI/ML Engineer | Generative AI, RAG & MCP',
     description:
-      'Official website of Kawin P, also known as Kawin Prabhakaran — AI/ML Engineer specializing in Generative AI, RAG systems, LLM integrations, MCP workflows, and Python backend development.',
+      "Explore Kawin Prabhakaran's portfolio — an AI/ML Engineer building Generative AI applications, RAG systems, LLM integrations, MCP-based workflows, and Python backend solutions.",
     keywords: [
-      'Kawin P',
       'Kawin Prabhakaran',
+      'Kawin P',
       'AI/ML Engineer',
       'Generative AI Developer',
-      'RAG Engineer',
+      'GenAI Developer',
       'LLM Application Developer',
+      'RAG Engineer',
+      'Python AI Developer',
+      'Agentic AI Developer',
       'Model Context Protocol',
       'MCP',
-      'Python AI Developer',
-      'Sri Eshwar College of Engineering',
       'Teceze',
     ],
     canonicalPath: '/',
-    ogTitle: 'Kawin P | AI/ML Engineer',
+    ogTitle: 'Kawin Prabhakaran | AI/ML Engineer | Generative AI, RAG & MCP',
     ogDescription:
-      'Explore the professional profile, AI/ML expertise and projects of Kawin P (Kawin Prabhakaran).',
+      "Explore Kawin Prabhakaran's portfolio — an AI/ML Engineer building Generative AI applications, RAG systems, LLM integrations, MCP-based workflows, and Python backend solutions.",
     ogImage: SITE_CONFIG.defaultOgImage,
   } satisfies PageSEOConfig,
 

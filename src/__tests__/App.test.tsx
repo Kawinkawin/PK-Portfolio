@@ -18,9 +18,11 @@ describe('PK Portfolio React Application', () => {
     expect(screen.getByRole('heading', { name: /Who I Am/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Professional Experience/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Academic Background/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Featured Work/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Technical Arsenal/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Credentials/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Featured Projects/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Technical Skills/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Certifications & Professional Learning/i })
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Recognition/i })).toBeInTheDocument();
   });
 
@@ -63,16 +65,16 @@ describe('PK Portfolio React Application', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const pipelineTablist = screen.getByRole('tablist', { name: /Pipeline stages/i });
+    const pipelineTablist = screen.getByRole('tablist', {
+      name: /Engineering workflow stages/i,
+    });
     const stages = within(pipelineTablist).getAllByRole('tab');
-    expect(stages).toHaveLength(3);
-    expect(stages[1]).toHaveAttribute('aria-selected', 'true');
-
-    await user.click(stages[0]);
+    expect(stages).toHaveLength(4);
     expect(stages[0]).toHaveAttribute('aria-selected', 'true');
-    expect(
-      await screen.findByText(/SOP chunking, embeddings, and indexed vector retrieval\./i)
-    ).toBeInTheDocument();
+
+    await user.click(stages[1]);
+    expect(stages[1]).toHaveAttribute('aria-selected', 'true');
+    expect(await screen.findByText(/RAG Architecture/i)).toBeInTheDocument();
   });
 
   it('filters projects across the architectural grid tabs', async () => {
@@ -112,7 +114,6 @@ describe('PK Portfolio React Application', () => {
 
     expect(await screen.findByText(/Please enter your name/i)).toBeInTheDocument();
     expect(screen.getByText(/Please enter your email/i)).toBeInTheDocument();
-    expect(screen.getByText(/Please enter your mobile number/i)).toBeInTheDocument();
     expect(screen.getByText(/Please enter your message/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/Your Name/i), 'Test User');

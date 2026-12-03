@@ -24,9 +24,9 @@ export function SkillsSection() {
         <div className="section-header-bar">
           <div className="section-heading-group">
             <span className="section-index" data-tone="cyan">
-              05 / Stack
+              05 / Technical Skills
             </span>
-            <h2 className="section-title">Technical Arsenal</h2>
+            <h2 className="section-title">Technical Skills</h2>
           </div>
           <p className="section-lead">
             Languages, retrieval frameworks, integration protocols, and data tools used in builds.

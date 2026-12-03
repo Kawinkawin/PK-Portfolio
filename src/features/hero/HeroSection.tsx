@@ -1,12 +1,10 @@
 import type { MouseEvent } from 'react';
 import { motion } from 'motion/react';
-import { CONTACT_DETAILS, HERO_STATS } from '../../config/site';
+import { CONTACT_DETAILS } from '../../config/site';
 import { trackEvent } from '../../seo';
 import { HERO_CONTAINER_VARIANTS, HERO_ITEM_VARIANTS } from '../../motion/tokens';
 import { SystemPipelineGraphic } from '../../components/motion/SystemPipelineGraphic';
 import './HeroSection.css';
-
-const STAT_TONES = ['cobalt', 'emerald', 'amber'] as const;
 
 export function HeroSection() {
   const handleScrollToSection = (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
@@ -42,13 +40,13 @@ export function HeroSection() {
             </motion.h1>
 
             <motion.p className="hero-value-prop" variants={HERO_ITEM_VARIANTS}>
-              AI/ML Engineer building RAG systems, LLM integrations, and Python backends.
+              Building Practical AI Systems with Generative AI, RAG &amp; MCP.
             </motion.p>
 
             <motion.p className="hero-description" variants={HERO_ITEM_VARIANTS}>
-              B.Tech in Artificial Intelligence and Data Science from Sri Eshwar College of
-              Engineering (2022–2026). I build document-grounded retrieval pipelines, Model Context
-              Protocol (MCP) tool servers, and workflow automation platforms.
+              I am an AI/ML Engineer focused on developing practical LLM applications,
+              document-grounded knowledge assistants, MCP-based integrations, and Python backend
+              systems.
             </motion.p>
 
             <motion.div className="hero-actions" variants={HERO_ITEM_VARIANTS}>
@@ -79,7 +77,7 @@ export function HeroSection() {
                 className="hero-text-action"
                 onClick={(e) => handleScrollToSection(e, 'contact')}
               >
-                <span>Direct Contact</span>
+                <span>Contact Me</span>
                 <i className="fas fa-arrow-down" aria-hidden="true" />
               </a>
             </motion.div>
@@ -102,32 +100,18 @@ export function HeroSection() {
               <p className="rail-sub">Sri Eshwar College of Engineering (2022–2026)</p>
             </div>
 
-            <div className="hero-rail-block">
-              <SystemPipelineGraphic />
+            <div className="hero-rail-block" data-tone="violet">
+              <span className="rail-label">Core Focus</span>
+              <p className="rail-value">RAG · MCP · Python</p>
+              <p className="rail-sub">LLM workflows &amp; backend automation</p>
             </div>
           </motion.aside>
 
-          <div className="hero-stats-band">
-            {HERO_STATS.map((stat, idx) => {
-              const tone = STAT_TONES[idx % STAT_TONES.length];
-              return (
-                <motion.div
-                  key={stat.id}
-                  data-tone={tone}
-                  className="hairline-cell hero-stat-cell"
-                  variants={HERO_ITEM_VARIANTS}
-                >
-                  <span className="hero-stat-index" aria-hidden="true">
-                    0{idx + 1}
-                  </span>
-                  <span className="hero-stat-number" data-target={stat.target}>
-                    {stat.target}
-                    {stat.suffix ?? ''}
-                  </span>
-                  <span className="hero-stat-label">{stat.label}</span>
-                </motion.div>
-              );
-            })}
+          <div
+            className="hairline-cell"
+            style={{ gridColumn: '1 / -1', padding: 'var(--space-6)' }}
+          >
+            <SystemPipelineGraphic />
           </div>
         </motion.div>
       </div>

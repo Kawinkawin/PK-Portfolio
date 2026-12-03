@@ -25,37 +25,40 @@ interface HighlightRow {
 
 const CAPABILITIES: CapabilityCell[] = [
   {
-    code: 'A1',
+    code: '01',
     tone: 'cobalt',
-    title: 'RAG & Grounded Retrieval',
+    title: 'Grounded Intelligence',
     summary:
-      'Document chunking, embeddings, vector similarity search, and out-of-scope validation.',
-    stack: 'Python · Embeddings · Vector Search · Prompt Rules',
-    iconClass: 'fas fa-layer-group',
+      'Build retrieval-based AI systems that connect LLM responses to relevant source information.',
+    stack: 'RAG · Retrieval · Contextual Grounding',
+    iconClass: 'fas fa-database',
   },
   {
-    code: 'A2',
+    code: '02',
     tone: 'violet',
-    title: 'MCP Tool Integrations',
-    summary: 'Typed Python MCP servers wrapping REST endpoints with Asyncio handlers.',
-    stack: 'Model Context Protocol · Python MCP SDK · Asyncio',
-    iconClass: 'fas fa-cubes',
+    title: 'Connected Systems',
+    summary:
+      'Integrate external platforms and application capabilities through APIs and structured MCP tools.',
+    stack: 'MCP · REST APIs · Tool Integration',
+    iconClass: 'fas fa-project-diagram',
   },
   {
-    code: 'A3',
+    code: '03',
     tone: 'cyan',
-    title: 'Python & API Backends',
-    summary: 'Flask, Django, SQL databases, RBAC permissions, and internal workflow automation.',
-    stack: 'Python · Flask · Django · PostgreSQL · MySQL',
-    iconClass: 'fas fa-server',
+    title: 'Practical Engineering',
+    summary:
+      'Develop backend services and automate application workflows using Python and databases.',
+    stack: 'Python · Backend · Workflow Automation',
+    iconClass: 'fas fa-code',
   },
   {
-    code: 'A4',
+    code: '04',
     tone: 'emerald',
-    title: 'Applied ML & Vision',
-    summary: 'PyTorch, scikit-learn, Hugging Face Transformers, ViT, and Power BI reporting.',
-    stack: 'PyTorch · scikit-learn · ViT · Transformers · DAX',
-    iconClass: 'fas fa-brain',
+    title: 'Reliability & Validation',
+    summary:
+      'Focus on response validation, unsupported-query handling, error handling, and testing.',
+    stack: 'Guardrails · Validation · Testing',
+    iconClass: 'fas fa-shield-alt',
   },
 ];
 
@@ -66,7 +69,7 @@ const HIGHLIGHTS: HighlightRow[] = [
 ];
 
 export function AboutSection() {
-  const [activeCode, setActiveCode] = useState<string>('A1');
+  const [activeCode, setActiveCode] = useState<string>('01');
 
   return (
     <section
@@ -83,7 +86,7 @@ export function AboutSection() {
             <h2 className="section-title">Who I Am</h2>
           </div>
           <Link to="/about" className="btn btn-secondary btn-with-arrow">
-            <span>Read Full Biography</span>
+            <span>Read More About Me</span>
             <i className="fas fa-arrow-right btn-arrow" aria-hidden="true" />
           </Link>
         </div>
@@ -97,18 +100,21 @@ export function AboutSection() {
         >
           <motion.div className="hairline-cell about-narrative-cell" variants={GRID_CELL_VARIANTS}>
             <p className="about-intro" itemProp="description">
-              I hold a B.Tech in Artificial Intelligence and Data Science from Sri Eshwar College of
-              Engineering (2022–2026) and work as an AIML Engineer at Teceze Ltd.
+              I’m someone who prefers to understand before acting. I enjoy questioning assumptions,
+              looking at problems from different perspectives, and finding practical ways to turn
+              ideas into something useful.
             </p>
             <p className="about-body">
-              My work focuses on practical AI engineering in Python: building RAG assistants over
-              operational manuals, wrapping REST APIs as Model Context Protocol (MCP) tools, and
-              automating internal LMS registration and assessment pipelines.
+              That mindset shapes how I approach engineering. I look beyond the code to understand
+              the people, processes, and purpose behind a problem. To me, good solutions come from
+              asking the right questions, making thoughtful decisions, and choosing technology that
+              genuinely fits the need.
             </p>
             <p className="about-body">
-              Before joining Teceze Ltd, I worked on industrial data preprocessing, scikit-learn
-              models, and Power BI dashboards at V3 Analytics, and built Django REST APIs at RV Tech
-              Learn.
+              I value experiences that challenge what I know and broaden how I see things. I try to
+              take ownership, learn through doing, and stay open to unfamiliar problems. I see
+              growth as a continuous process built through curiosity, consistency, and the
+              willingness to step beyond what is familiar.
             </p>
 
             <dl className="about-facts-list">

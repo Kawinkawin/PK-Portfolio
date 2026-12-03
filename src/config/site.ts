@@ -38,7 +38,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'internships', label: 'Experience', href: '#internships' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'certifications', label: 'Credentials', href: '#certifications' },
+  { id: 'certifications', label: 'Certifications', href: '#certifications' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
@@ -48,7 +48,7 @@ export const FOOTER_LINKS: NavItem[] = [
   { id: 'internships', label: 'Experience', href: '#internships' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'certifications', label: 'Credentials', href: '#certifications' },
+  { id: 'certifications', label: 'Certifications', href: '#certifications' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 

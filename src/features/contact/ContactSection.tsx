@@ -82,7 +82,7 @@ export function ContactSection() {
     setSubmitError('');
 
     try {
-      await submitContactMessage(values, controller.signal);
+      await submitContactMessage({ ...values, phone: values.phone ?? '' }, controller.signal);
       trackEvent('contact_form_submit', { status: 'success' });
       setStatus('sent');
 

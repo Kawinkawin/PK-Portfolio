@@ -40,7 +40,7 @@ export function Footer() {
           </div>
 
           <div className="hairline-cell footer-nav-cell">
-            <h3 className="footer-col-title">Sections</h3>
+            <h3 className="footer-col-title">Quick Links</h3>
             <ul className="footer-link-list">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.id}>
@@ -55,14 +55,14 @@ export function Footer() {
               ))}
               <li>
                 <Link to="/about" className="footer-link">
-                  Full Biography
+                  About Me
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="hairline-cell footer-connect-cell">
-            <h3 className="footer-col-title">Direct &amp; Profiles</h3>
+            <h3 className="footer-col-title">Connect</h3>
             <ul className="footer-link-list">
               <li>
                 <a href={`mailto:${CONTACT_DETAILS.email}`} className="footer-link">

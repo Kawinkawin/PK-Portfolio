@@ -29,12 +29,13 @@ export function CertificationsSection() {
         <div className="section-header-bar">
           <div className="section-heading-group">
             <span className="section-index" data-tone="coral">
-              06 / Credentials
+              06 / Certifications &amp; Courses
             </span>
-            <h2 className="section-title">Credentials</h2>
+            <h2 className="section-title">Certifications &amp; Professional Learning</h2>
           </div>
           <p className="section-lead">
-            Nine verified certifications across algorithms, SQL, cloud systems, and Generative AI.
+            Professional certifications, technical accreditations, and course completions covering
+            software development, databases, cloud computing, data science, and Generative AI.
           </p>
         </div>
 

@@ -3,176 +3,147 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { EASE_OUT, SPRING_SNAPPY } from '../../motion/tokens';
 import './SystemPipelineGraphic.css';
 
-interface PipelineNode {
-  id: string;
+interface WorkflowStage {
   step: string;
-  label: string;
-  tone: 'cobalt' | 'violet' | 'emerald';
-  detail: string;
-  cx: number;
+  id: string;
+  title: string;
+  tone: 'cobalt' | 'violet' | 'cyan' | 'emerald';
+  iconClass: string;
+  description: string;
+  concepts: string[];
 }
 
-const PIPELINE_NODES: PipelineNode[] = [
+const WORKFLOW_STAGES: WorkflowStage[] = [
   {
-    id: 'ingest',
     step: '01',
-    label: 'Ingest',
+    id: 'understand',
+    title: 'UNDERSTAND',
     tone: 'cobalt',
-    detail: 'SOP chunking, embeddings, and indexed vector retrieval.',
-    cx: 38,
+    iconClass: 'fas fa-compass',
+    description:
+      'Identify the problem, users, data, and technical requirements before selecting an appropriate solution.',
+    concepts: ['Problem Definition', 'User Requirements', 'Data Understanding', 'Technical Scope'],
   },
   {
-    id: 'orchestrate',
     step: '02',
-    label: 'MCP / LLM',
+    id: 'architect',
+    title: 'ARCHITECT',
     tone: 'violet',
-    detail: 'Typed Python MCP tools + Asyncio REST orchestration.',
-    cx: 150,
+    iconClass: 'fas fa-sitemap',
+    description:
+      'Design suitable system architectures, retrieval pipelines, backend services, and AI integrations.',
+    concepts: ['System Design', 'RAG Architecture', 'API Design', 'AI Integration'],
   },
   {
-    id: 'validate',
     step: '03',
-    label: 'Validate',
+    id: 'build',
+    title: 'BUILD',
+    tone: 'cyan',
+    iconClass: 'fas fa-code',
+    description:
+      'Implement Python services, API integrations, LLM workflows, and MCP tools to turn designs into working applications.',
+    concepts: ['Python Development', 'LLM Integration', 'REST APIs', 'MCP Tools'],
+  },
+  {
+    step: '04',
+    id: 'validate',
+    title: 'VALIDATE',
     tone: 'emerald',
-    detail: 'Context grounding, scope checks, and citation fallback.',
-    cx: 262,
+    iconClass: 'fas fa-check-double',
+    description:
+      'Evaluate retrieval relevance, response quality, error handling, and system reliability through testing and validation.',
+    concepts: [
+      'Retrieval Evaluation',
+      'Response Validation',
+      'Error Handling',
+      'Reliability Testing',
+    ],
   },
 ];
 
 export function SystemPipelineGraphic() {
-  const [activeId, setActiveId] = useState<string>('orchestrate');
-  const shouldReduceMotion = useReducedMotion();
-  const activeIndex = PIPELINE_NODES.findIndex((n) => n.id === activeId);
-  const activeNode = PIPELINE_NODES[activeIndex] ?? PIPELINE_NODES[1];
+  const [activeId, setActiveId] = useState<string>('understand');
+  const reduceMotion = useReducedMotion();
+  const activeStage = WORKFLOW_STAGES.find((s) => s.id === activeId) ?? WORKFLOW_STAGES[0];
 
   return (
     <div
-      className="pipeline-graphic"
-      data-tone={activeNode.tone}
-      aria-label="Interactive AI Architecture Pipeline"
+      className="workflow-band"
+      data-tone={activeStage.tone}
+      aria-label="Engineering Workflow — From Problem to Working AI Systems"
     >
-      <div className="pipeline-header">
-        <span className="rail-label">Architecture Trace</span>
-        <span className="pipeline-step-badge">{activeNode.step} / 03</span>
+      <div className="workflow-header">
+        <div>
+          <span className="rail-label">ENGINEERING WORKFLOW / HOW I BUILD</span>
+          <h2 className="workflow-heading">From Problem to Working AI Systems.</h2>
+        </div>
+        <p className="workflow-lead">
+          An engineering approach that combines problem understanding, thoughtful architecture,
+          practical implementation, and systematic validation.
+        </p>
       </div>
 
-      <svg
-        viewBox="0 0 300 62"
-        className="pipeline-svg"
-        role="img"
-        aria-label="Three-stage RAG and MCP pipeline diagram"
-      >
-        <defs>
-          <linearGradient id="pipelineSpectrum" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="var(--tone-cobalt)" />
-            <stop offset="50%" stopColor="var(--tone-violet)" />
-            <stop offset="100%" stopColor="var(--tone-emerald)" />
-          </linearGradient>
-        </defs>
-
-        <line x1="38" y1="24" x2="262" y2="24" className="pipeline-track-bg" />
-
-        <motion.line
-          x1="38"
-          y1="24"
-          x2="262"
-          y2="24"
-          stroke="url(#pipelineSpectrum)"
-          className="pipeline-track-active"
-          initial={{ pathLength: shouldReduceMotion ? 1 : 0 }}
-          animate={{ pathLength: activeIndex === 0 ? 0.15 : activeIndex === 1 ? 0.55 : 1 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.35, ease: EASE_OUT }}
-        />
-
-        {!shouldReduceMotion && (
-          <motion.circle
-            r="3.5"
-            cy="24"
-            className="pipeline-signal-dot"
-            initial={{ cx: 38, opacity: 0.95 }}
-            animate={{ cx: [38, activeNode.cx] }}
-            transition={{
-              duration: 0.45,
-              ease: EASE_OUT,
-            }}
-            key={activeNode.id}
-          />
-        )}
-
-        {PIPELINE_NODES.map((node, idx) => {
-          const isActive = node.id === activeId;
-          const isReached = idx <= activeIndex;
-          return (
-            <g
-              key={node.id}
-              data-tone={node.tone}
-              className="pipeline-node-group"
-              onClick={() => setActiveId(node.id)}
-              onMouseEnter={() => setActiveId(node.id)}
-            >
-              <circle
-                cx={node.cx}
-                cy="24"
-                r={isActive ? 11 : 8}
-                className={`pipeline-node-outer${isReached ? ' reached' : ''}${isActive ? ' active' : ''}`}
-              />
-              <circle
-                cx={node.cx}
-                cy="24"
-                r={isActive ? 4 : 3}
-                className={`pipeline-node-core${isActive ? ' active' : ''}`}
-              />
-              <text
-                x={node.cx}
-                y="50"
-                textAnchor="middle"
-                className={`pipeline-node-label${isActive ? ' active' : ''}`}
-              >
-                {node.label}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-
-      <div className="pipeline-controls" role="tablist" aria-label="Pipeline stages">
-        {PIPELINE_NODES.map((node) => {
-          const isActive = node.id === activeId;
+      <div className="workflow-track" role="tablist" aria-label="Engineering workflow stages">
+        {WORKFLOW_STAGES.map((stage, idx) => {
+          const isSelected = stage.id === activeStage.id;
           return (
             <button
-              key={node.id}
+              key={stage.id}
               type="button"
               role="tab"
-              data-tone={node.tone}
-              aria-selected={isActive}
-              className={`pipeline-stage-btn${isActive ? ' active' : ''}`}
-              onClick={() => setActiveId(node.id)}
+              aria-selected={isSelected}
+              data-tone={stage.tone}
+              className={`workflow-stage${isSelected ? ' active' : ''}`}
+              onClick={() => setActiveId(stage.id)}
+              onMouseEnter={() => setActiveId(stage.id)}
             >
-              {isActive && (
+              {isSelected && (
                 <motion.span
-                  layoutId="hero-pipeline-pill"
-                  className="pipeline-stage-pill"
+                  layoutId="hero-workflow-active"
+                  className="workflow-stage-indicator"
                   transition={SPRING_SNAPPY}
+                  aria-hidden="true"
                 />
               )}
-              <span className="pipeline-stage-text">{node.label}</span>
+
+              <div className="workflow-stage-top">
+                <span className="workflow-stage-step">{stage.step}</span>
+                <span className="workflow-stage-icon" aria-hidden="true">
+                  <i className={stage.iconClass} />
+                </span>
+                {idx < WORKFLOW_STAGES.length - 1 && (
+                  <span className="workflow-connector" aria-hidden="true" />
+                )}
+              </div>
+
+              <span className="workflow-stage-title">{stage.title}</span>
+              <p className="workflow-stage-desc">{stage.description}</p>
             </button>
           );
         })}
       </div>
 
-      <div className="pipeline-readout">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.p
-            key={activeNode.id}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
+      <div className="workflow-detail-bar" aria-live="polite">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStage.id}
+            className="workflow-detail-inner"
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.14, ease: EASE_OUT }}
-            className="pipeline-detail-text"
+            exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: EASE_OUT }}
           >
-            {activeNode.detail}
-          </motion.p>
+            <span className="workflow-detail-label">
+              {activeStage.step} — {activeStage.title}:
+            </span>
+            <div className="workflow-concepts">
+              {activeStage.concepts.map((concept) => (
+                <span key={concept} className="chip-tag">
+                  {concept}
+                </span>
+              ))}
+            </div>
+          </motion.div>
         </AnimatePresence>
       </div>
     </div>

@@ -43,7 +43,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'databases-data',
-    title: 'Databases & Data Engineering',
+    title: 'Databases & Storage',
     iconClass: 'fas fa-database',
     layout: 'tags',
     items: [
@@ -51,8 +51,21 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'MySQL', iconClass: 'fas fa-table' },
       { name: 'Vector Databases', iconClass: 'fas fa-cubes' },
       { name: 'SQL', iconClass: 'fas fa-code' },
+    ],
+  },
+  {
+    id: 'ml-data',
+    title: 'Machine Learning & Data',
+    iconClass: 'fas fa-chart-line',
+    layout: 'tags',
+    items: [
+      { name: 'PyTorch', iconClass: 'fas fa-fire' },
+      { name: 'Scikit-learn', iconClass: 'fas fa-cogs' },
+      { name: 'NLP', iconClass: 'fas fa-language' },
+      { name: 'Computer Vision', iconClass: 'fas fa-eye' },
       { name: 'Pandas', iconClass: 'fas fa-chart-bar' },
       { name: 'NumPy', iconClass: 'fas fa-calculator' },
+      { name: 'Vision Transformers', iconClass: 'fas fa-th' },
     ],
   },
   {

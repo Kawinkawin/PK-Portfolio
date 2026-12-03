@@ -1,50 +1,152 @@
 # Kawin Prabhakaran — AI/ML Engineer Portfolio
 
-> Kawin Prabhakaran (Kawin P) is an AI/ML Engineer at Teceze Ltd, specializing in Generative AI, Large Language Model (LLM) integration, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), Agentic AI, and Python backend development. He builds practical AI-powered applications, knowledge assistants, intelligent integrations, and workflow automation solutions.
+> Kawin Prabhakaran (Kawin P) is an AI/ML Engineer at Teceze Ltd and an Artificial Intelligence and Data Science graduate. His work focuses on practical AI engineering, Generative AI applications, Retrieval-Augmented Generation (RAG), Large Language Model (LLM) integration, Model Context Protocol (MCP), Python backend development, and intelligent workflow automation. Beyond technology, he values critical thinking, practical problem-solving, independent reasoning, ownership, continuous learning, and understanding the real-world purpose behind engineering solutions.
 
-Portfolio: https://kawinprabhakaran.online/
+Base URL: https://kawinprabhakaran.online/
 
-Last updated: 2026-11-25
+Last updated: 2026-12-03
 
-## Identity
+### Identity and Professional Profile
 
 - **Full Name:** Kawin Prabhakaran
 - **Preferred Name:** Kawin P
-- **Professional Designation:** AI/ML Engineer | Generative AI Developer | LLM Application Developer
+- **Professional Designation:** AI/ML Engineer
+- **Professional Focus:** Generative AI, LLM Engineering, RAG Systems, MCP Integrations, Python Backend Development
 - **Current Position:** AIML Engineer at Teceze Ltd
 - **Employment Period:** March 2026 – Present
 - **Location:** Coimbatore, Tamil Nadu, India
-- **Education:** B.Tech in Artificial Intelligence and Data Science, Sri Eshwar College of Engineering, Coimbatore, Tamil Nadu, India (2022–2026, Completed)
-- **Portfolio:** [kawinprabhakaran.online](https://kawinprabhakaran.online/)
-- **About:** [About Kawin Prabhakaran](https://kawinprabhakaran.online/about)
-- **Email:** [kawinprabha08@gmail.com](mailto:kawinprabha08@gmail.com)
-- **GitHub:** [github.com/Kawinkawin](https://github.com/Kawinkawin)
-- **LinkedIn:** [linkedin.com/in/kawinprabhakaran](https://www.linkedin.com/in/kawinprabhakaran/)
-- **Discord:** [Discord Profile](https://discord.com/users/1577279392571199539)
+- **Education:** B.Tech in Artificial Intelligence and Data Science, Sri Eshwar College of Engineering, Coimbatore (2022–2026, Completed)
+- **Portfolio:** https://kawinprabhakaran.online/
+- **Email:** kawinprabha08@gmail.com
+- **GitHub:** https://github.com/Kawinkawin
+- **LinkedIn:** https://www.linkedin.com/in/kawinprabhakaran/
+- **Discord:** https://discord.com/users/1577279392571199539
 
-## Professional Summary
+### About Kawin Prabhakaran
 
-Kawin Prabhakaran is an Artificial Intelligence and Data Science graduate currently working as an AI/ML Engineer at Teceze Ltd.
+Kawin prefers to understand before acting. He enjoys questioning assumptions, looking at problems from different perspectives, and finding practical ways to turn ideas into something useful.
 
-His professional focus is on developing practical AI-powered applications, integrating Large Language Models into software systems, building Retrieval-Augmented Generation solutions, and experimenting with Model Context Protocol integrations.
+This mindset shapes how he approaches engineering. He looks beyond the code to understand the people, processes, and purpose behind a problem. He believes good solutions come from asking the right questions, making thoughtful decisions, and choosing technology that genuinely fits the need.
+
+He values experiences that challenge what he knows and broaden his perspective. He tries to take ownership, learn through doing, and stay open to unfamiliar problems. He sees growth as a continuous process built through curiosity, consistency, and the willingness to step beyond what is familiar.
+
+### Thought Process, Principles and Ideology
+
+Kawin's approach to thinking and problem-solving is grounded in curiosity, critical thinking, practical reasoning, and continuous learning.
+
+His perspective is based on understanding a situation before attempting to change it, examining assumptions rather than accepting them automatically, and considering different perspectives before making decisions.
+
+His guiding principles include:
+
+**1. Understand Before Acting**
+
+Understand the context, identify the actual problem, and examine the reasons behind it before deciding on a solution.
+
+**2. Question Assumptions**
+
+Explore different perspectives, challenge initial assumptions, and consider alternatives rather than accepting the first apparent solution.
+
+**3. Practical Thinking Over Unnecessary Complexity**
+
+Value technical knowledge for its ability to solve genuine problems. Choose technologies based on their suitability and usefulness rather than adopting them simply because they are new or popular.
+
+**4. Look Beyond the Immediate Problem**
+
+Consider the people, processes, business requirements, constraints, and long-term implications involved in a problem.
+
+**5. Take Ownership and Responsibility**
+
+Take initiative, understand responsibilities beyond narrowly defined tasks, and contribute to turning ideas and requirements into meaningful outcomes.
+
+**6. Learn Through Experience**
+
+Develop understanding through experimentation, implementation, mistakes, observation, and reflection. Remain open to unfamiliar challenges and new responsibilities.
+
+### Engineering Philosophy
+
+Kawin views engineering as more than writing code or working with particular technologies.
+
+His engineering philosophy emphasizes:
+
+- Understanding the problem before selecting the technology.
+- Asking the right questions before implementing a solution.
+- Choosing practical approaches over unnecessary technical complexity.
+- Considering users, processes, and business requirements during system design.
+- Making thoughtful technical decisions and understanding their trade-offs.
+- Treating implementation, testing, validation, and improvement as connected parts of engineering.
+- Using technology to create meaningful value for the people and processes it serves.
+
+He is particularly interested in applying Generative AI, LLMs, intelligent integrations, and automation to practical real-world problems.
+
+### Engineering Workflow
+
+Kawin approaches engineering problems through four stages:
+
+**01. Understand**
+
+Identify the problem, users, data, constraints, and technical requirements before deciding how to approach the solution.
+
+**02. Architect**
+
+Design appropriate system architectures, retrieval pipelines, backend services, API structures, and AI integrations based on the requirements.
+
+**03. Build**
+
+Implement Python services, API integrations, LLM workflows, MCP tools, and automation systems to turn technical designs into working applications.
+
+**04. Validate**
+
+Evaluate retrieval relevance, response quality, unsupported-query handling, error management, and system reliability through testing and validation.
+
+This represents his general engineering approach, rather than a claim that every project follows an identical process.
+
+### My Engineering Approach
+
+**01. Grounded Intelligence**
+
+Build retrieval-based AI systems that connect LLM responses to relevant source information and technical documentation.
+
+Related concepts: Retrieval-Augmented Generation, document retrieval, embeddings, vector search, contextual grounding.
+
+**02. Connected Systems**
+
+Integrate external platforms and application capabilities through APIs and structured Model Context Protocol tools.
+
+Related concepts: MCP, Python MCP SDK, REST APIs, tool integration, asynchronous programming.
+
+**03. Practical Engineering**
+
+Develop backend services and automate application workflows using Python, APIs, and databases.
+
+Related concepts: Python, Flask, Django, SQL, backend development, workflow automation.
+
+**04. Reliability and Validation**
+
+Focus on response validation, unsupported-query handling, error management, testing, and reliable AI application behavior.
+
+Related concepts: Prompt engineering, guardrails, response validation, fallback mechanisms, testing.
+
+### Professional Summary
+
+Kawin Prabhakaran is an Artificial Intelligence and Data Science graduate currently working as an AIML Engineer at Teceze Ltd.
+
+His professional work involves developing practical AI-powered applications, building document-grounded knowledge assistants, experimenting with MCP-based tool integrations, integrating LLMs into software applications, and developing Python-based backend and workflow automation solutions.
 
 His experience includes:
 
-- Developing RAG-based knowledge assistants for retrieving information from Standard Operating Procedures (SOPs) and technical manuals.
+- Developing RAG-based knowledge assistants for SOPs and technical manuals.
 - Integrating Large Language Models into application workflows.
 - Implementing prompt engineering, contextual grounding, and response validation.
-- Working with out-of-scope query detection and fallback mechanisms.
+- Working with unsupported-query detection and fallback mechanisms.
 - Experimenting with MCP-based integrations for self-hosted project management platforms.
-- Developing Python-based backend applications and REST API integrations.
-- Building internal LMS automation portals for candidate registration, assessment assignment, and evaluation management.
-- Developing AI-powered applications involving NLP, machine learning, and contextual information processing.
-- Performing industrial data analysis, predictive modelling, and business dashboard development.
+- Integrating REST APIs and structured tools into AI application workflows.
+- Developing LMS automation platforms for candidate registration, user provisioning, assessment assignment, and evaluation management.
+- Building Python backend applications and database-driven workflows.
+- Working on industrial data analysis, predictive modelling, and business dashboard development.
 
-His primary professional interests include Enterprise Generative AI, LLM Engineering, RAG Systems, Agentic AI, MCP Integrations, Python Backend Development, and Intelligent Workflow Automation.
+### Technical Skills
 
-## Technical Skills
-
-### Programming and Backend Development
+#### Programming and Backend Development
 
 - Python
 - C++
@@ -54,7 +156,7 @@ His primary professional interests include Enterprise Generative AI, LLM Enginee
 - Asyncio
 - Backend Application Development
 
-### Generative AI and LLM Engineering
+#### Generative AI and LLM Engineering
 
 - Generative AI
 - Large Language Models (LLMs)
@@ -68,18 +170,18 @@ His primary professional interests include Enterprise Generative AI, LLM Enginee
 - Hugging Face Transformers
 - NeMo Guardrails
 
-### Agentic AI and System Integration
+#### Agentic AI and System Integration
 
 - Model Context Protocol (MCP)
 - Python MCP SDK
 - MCP Client-Server Communication
-- AI Tool Integration
-- API-Based System Integration
+- Structured Tool Integration
+- REST API-Based System Integration
 - n8n Workflow Automation
 - AI-Assisted Development
 - Claude Code
 
-### Machine Learning and Data Science
+#### Machine Learning and Data Science
 
 - Machine Learning
 - Deep Learning
@@ -96,12 +198,17 @@ His primary professional interests include Enterprise Generative AI, LLM Enginee
 - Vision Transformers (ViT)
 - CNNs
 
-### Databases and Cloud Technologies
+#### Databases and Data Engineering
 
 - PostgreSQL
 - MySQL
 - MongoDB
 - Vector Database Concepts
+- SQL
+- Database Management
+
+#### Cloud and Development Tools
+
 - AWS
 - Google Cloud
 - Docker
@@ -109,7 +216,7 @@ His primary professional interests include Enterprise Generative AI, LLM Enginee
 - GitHub
 - OpenRouter API
 
-### Data Analytics and Visualization
+#### Data Analytics and Visualization
 
 - Power BI
 - Power Query
@@ -118,107 +225,118 @@ His primary professional interests include Enterprise Generative AI, LLM Enginee
 - Matplotlib
 - Seaborn
 
-## Professional Experience
+### Professional Experience
 
-### AIML Engineer — Teceze Ltd
+#### AIML Engineer — Teceze Ltd
 
 **March 2026 – Present**
 
-Working on AI/ML engineering initiatives involving Generative AI applications, RAG systems, MCP experimentation, LLM integration, Python backend development, and workflow automation.
+Working on AI/ML engineering initiatives involving Generative AI applications, RAG systems, LLM integration, MCP experimentation, Python backend development, and workflow automation.
 
 Key contributions and project work:
 
-- Developing a RAG-based knowledge assistant that helps site engineers retrieve information from SOPs and technical manuals.
-- Working on prompt engineering, contextual grounding, and response reliability mechanisms.
-- Implementing out-of-scope query detection and fallback mechanisms to handle unsupported queries.
-- Experimenting with an MCP-based integration harness for a self-hosted Plane project management environment.
-- Developing internal workflows for LMS integration, candidate registration, and assessment management.
-- Working with Python, APIs, LLM integrations, and application automation.
+- Developed a RAG-based knowledge assistant that helps site engineers retrieve information from Standard Operating Procedures (SOPs) and technical manuals.
+- Integrated LLMs into application workflows using prompt engineering, contextual grounding, and response validation.
+- Implemented out-of-scope query detection and fallback mechanisms to handle unsupported queries.
+- Experimented with an MCP-based integration harness for a self-hosted Plane project management environment.
+- Developed internal workflows for LMS integration, candidate registration, user provisioning, assessment assignment, and evaluation result management.
+- Worked with Python, REST APIs, LLM integrations, and application automation.
 
-### Data Science Intern — V3 Analytics
+#### Data Science Intern — V3 Analytics
 
 **July 2024 – August 2024**
 
-- Analyzed industrial datasets using Python, Pandas, and NumPy.
-- Worked on predictive data modelling using Scikit-learn.
+- Analyzed and preprocessed industrial datasets using Python, Pandas, and NumPy.
+- Worked on predictive modelling using Scikit-learn.
 - Developed analytical dashboards for leadership reporting.
-- Used Power BI, Power Query, DAX, and data visualization techniques.
+- Created visualizations using Matplotlib and Seaborn.
+- Worked with Power BI, Power Query, DAX, and business KPI analysis.
 
-### Django Framework Intern — RV Tech Learn
+#### Django Framework Intern — RV Tech Learn
 
 **February 2024 – March 2024**
 
-Completed internship training and practical development work involving Django-based application development and Python backend fundamentals.
+- Developed Django-based REST APIs and backend application functionality.
+- Worked on user authentication and application workflows.
+- Implemented SQLite database schemas and Django ORM queries.
+- Gained practical experience in Python backend development and database integration.
 
-## Featured Engineering Projects
+### Featured Engineering Projects
 
-### 1. Enterprise RAG Knowledge Assistant
+#### 01. Enterprise RAG Knowledge Assistant
 
 **Category:** Generative AI | Enterprise AI | Retrieval-Augmented Generation
 
-Developed a Retrieval-Augmented Generation application that enables site engineers to ask natural-language questions about Standard Operating Procedures and technical manuals.
+Developed a Retrieval-Augmented Generation knowledge assistant that enables site engineers to ask natural-language questions about Standard Operating Procedures (SOPs) and technical manuals.
 
-The application uses document-based contextual retrieval to provide relevant information from technical documentation.
+The application retrieves relevant information from technical documentation to support contextual, grounded LLM-generated responses.
 
 Key engineering areas:
 
+- Document ingestion and preprocessing.
+- Document chunking.
+- Embedding generation.
+- Vector similarity search.
 - Retrieval-Augmented Generation.
-- Document-Based Knowledge Retrieval.
-- LLM Integration.
-- Prompt Engineering.
-- Contextual Grounding.
-- Response Validation.
-- Out-of-Scope Query Detection.
-- Fallback Mechanisms.
+- Context construction.
+- LLM integration.
+- Prompt engineering.
+- Contextual grounding.
+- Response validation.
+- Out-of-scope query detection.
+- Fallback mechanisms.
 - NeMo Guardrails.
 
-The project focuses on making enterprise technical documentation more accessible through conversational AI.
+The project focuses on making operational and technical documentation more accessible through conversational AI.
 
-### 2. MCP-Based Plane Integration Harness
+#### 02. MCP-Based Plane Integration Harness
 
-**Category:** Agentic AI | Model Context Protocol | AI Integration
+**Category:** Agentic AI | Model Context Protocol | System Integration
 
-Developed an experimental integration harness for a self-hosted Plane project management environment to explore AI-driven interactions through the Model Context Protocol.
+Developed an experimental Python MCP integration harness for a self-hosted Plane project management environment.
 
-The objective is to simplify project management interactions and explore tool-based AI integration.
+The integration explores how AI clients can interact with project management functionality through structured tools that expose selected Plane REST API operations.
 
 Key engineering areas:
 
 - Model Context Protocol (MCP).
 - Python MCP SDK.
 - MCP Client-Server Communication.
-- Tool Integration.
+- Structured Tool Definitions.
+- Tool Invocation.
 - REST API Integration.
-- Asynchronous Python.
-- Project Management Automation.
+- Asyncio.
+- Project Management Integration.
+- Workflow Automation.
 
 This is an experimental integration initiative and should not be represented as a fully production-deployed autonomous agent.
 
-### 3. LMS Integration and Candidate Assessment Portal
+#### 03. LMS Automation and Candidate Assessment Portal
 
 **Category:** Backend Engineering | Workflow Automation | Application Integration
 
-Developed an internal portal that integrates candidate registration and assessment workflows with a Learning Management System (LMS).
+Developed an internal automation platform that manages candidate registration and integrates assessment workflows with a Learning Management System (LMS).
 
 Key functionalities:
 
 - Candidate form collection.
-- Automated user registration.
-- LMS account creation.
+- Automated registration.
+- LMS user provisioning.
 - User profile management.
 - Assessment assignment.
-- Evaluation result retrieval.
+- Evaluation score retrieval.
 - Assessment result display.
 
 Key engineering areas:
 
 - Python Backend Development.
 - REST API Integration.
-- Application Workflow Automation.
+- Workflow Automation.
 - Database Management.
+- Application Integration.
 - LMS Integration.
 
-### 4. Arogyam.ai — AI-Powered Healthcare Platform
+#### 04. Arogyam.ai — AI-Powered Healthcare Platform
 
 **Category:** Healthcare AI | NLP | Full-Stack Application Development
 
@@ -236,101 +354,188 @@ Key functionalities:
 - Automated follow-up reminders.
 - Multilingual integration.
 
-Technology Stack:
+Technology stack:
 
 Python, Flask, MySQL, Hugging Face Transformers, Google Cloud Translation API, Docker, RBAC.
 
 GitHub: https://github.com/Kawinkawin/Arogyam.ai
 
-### 5. Market Mind AI
+#### 05. Market Mind AI
 
 **Category:** AI Application | Machine Learning | Financial Technology
 
-Developed an intelligent stock market assistant combining LLM-driven interactions, RAG-related functionality, multimodal AI tools, NLP, and machine learning-based analysis.
+Developed an intelligent stock market analysis application combining LLM-driven RAG workflows, multimodal AI functionality, LSTM-based price forecasting, and CNN-based chart analysis.
 
-Technology Stack:
+Technology stack:
 
-React.js, MongoDB, NLP, LSTM, Machine Learning.
+React.js, MongoDB, NLP, LSTM, CNN, Machine Learning, RAG.
 
 GitHub: https://github.com/Kawinkawin/Market-Mind.AI
 
-### 6. AI Speech Therapy Game
+#### 06. AI Speech Therapy Game
 
-**Category:** AI/ML | Speech Recognition | Interactive Application
+**Category:** Applied AI | Speech Recognition | Interactive Application
 
-Developed an interactive AI-powered speech therapy game with gamified progress tracking.
+Developed an interactive AI-powered speech therapy game combining targeted pronunciation exercises, speech recognition, audio feedback, and gamified progress tracking.
 
-Technology Areas:
+Technology areas:
 
-Speech Recognition, AI/ML, Unity, Node.js, MongoDB.
+AI/ML, Speech Recognition, Unity, Node.js, MongoDB.
 
 GitHub: https://github.com/Kawinkawin/AI-Speech-Therapy-Game
 
-### 7. Surveillance System Using Vision Transformers
+#### 07. Surveillance System Using Vision Transformers
 
 **Category:** Computer Vision | Deep Learning
 
-Developed a surveillance application exploring Vision Transformer-based approaches for visual analysis and activity monitoring.
+Developed a computer vision-based surveillance application exploring Vision Transformer (ViT) approaches for visual analysis and activity monitoring in video streams.
 
-Technology Stack:
+Technology stack:
 
 Python, PyTorch, Vision Transformers, OpenCV.
 
 GitHub: https://github.com/Kawinkawin/Surveillance-Using-Vision-Transformers
 
-### Additional Projects
+#### 08. Dream-PDF
 
-Other academic and development projects include:
+**Category:** AI Application | NLP | Voice Processing
 
-- **Dream-PDF:** AI-driven PDF application involving BERT-based sentiment analysis and RVC-based voice generation.
-- **Text-Summarizer:** T5 Transformer-based text summarization application using Flask and Streamlit.
+Developed a cross-platform PDF application involving BERT-based sentiment analysis and RVC-based voice processing for audio-related functionality.
 
-## Education
+Technology areas:
 
-**Bachelor of Technology (B.Tech) — Artificial Intelligence and Data Science**
+React.js, Express.js, Python, Flask, Flutter, BERT, RVC.
 
-Sri Eshwar College of Engineering, Coimbatore, Tamil Nadu, India.
+#### 09. Text-Summarizer
 
-2022 – 2026 | Completed
+**Category:** Natural Language Processing | Generative AI
 
-## Achievements and Recognition
+Developed a web-based text summarization application using the T5 Transformer model, with a Flask API backend and Streamlit frontend.
 
-- Best Paper Award winner.
-- National Hackathon participant.
-- Professional certifications in AI/ML and cloud technologies.
+Technology stack:
 
-## Professional Focus
+Python, Flask, T5, PyTorch, Streamlit.
 
-Kawin's primary professional interests and areas of specialization include:
+### Education
 
-1. Generative AI Application Development.
-2. Enterprise Retrieval-Augmented Generation Systems.
-3. Large Language Model Integration.
-4. LLM Application Engineering.
-5. Agentic AI and Tool-Using Workflows.
-6. Model Context Protocol (MCP).
-7. Python Backend Engineering.
-8. Intelligent Workflow Automation.
-9. Enterprise AI Applications.
-10. Natural Language Processing.
-11. Machine Learning and Deep Learning.
+#### Bachelor of Technology — Artificial Intelligence and Data Science
 
-## Target Professional Roles
+**Sri Eshwar College of Engineering, Coimbatore, Tamil Nadu, India**
 
-- AI/ML Engineer
-- Generative AI Developer
-- GenAI Developer
-- AI Developer
-- LLM Application Developer
-- RAG Engineer
-- Python AI Developer
-- Agentic AI Developer
+2022–2026 | Completed
 
-## Contact and Professional Links
+#### Higher Secondary — CBSE
+
+**The Velammal International School, Ponneri**
+
+2020–2022
+
+#### Secondary — ICSE
+
+**BMD Jain School, Vellore**
+
+2019–2020
+
+### Credentials and Professional Learning
+
+The portfolio lists nine credentials and learning achievements across algorithms, programming, databases, cloud computing, data science, and Generative AI.
+
+1. **Mastering Data Structures & Algorithms in C/C++** — Udemy (2022). Covers trees, graphs, dynamic programming, recursion, and time-space complexity.
+2. **Structured Query Language (SQL)** — HackerRank (2023). Covers multi-table joins, aggregations, window functions, and relational queries.
+3. **AWS Cloud Practitioner** — Amazon (2024). Covers core AWS services, EC2, S3, IAM security controls, and cloud fundamentals.
+4. **Data Fundamentals** — IBM SkillsBuild (2025). Covers data lifecycle, exploratory analysis, and visual reporting.
+5. **Cloud Computing & Distributed Systems** — NPTEL / IIT Kanpur (2025). Covers cloud service models, distributed computing, and fault tolerance.
+6. **Advanced Algorithmic Trading & Portfolio Management** — IIT Kanpur (2025). Covers quantitative trading strategies, portfolio allocation, and financial risk modelling.
+7. **Academy Accreditation — Generative AI Fundamentals** — Databricks Academy (January 2025; stated expiry January 2027).
+8. **AI for Business Professionals** — HP LIFE (February 2026). Covers AI strategy, business automation, and digital transformation.
+9. **Python for Data Science** — IBM (March 2026). Covers Python-based data analysis and data modelling.
+
+Credential links and current validity should be checked against the respective issuing platforms. Course completions, platform accreditations, and formal professional certifications should not automatically be treated as equivalent credential types.
+
+### Achievements and Recognition
+
+**Best Paper Award**
+
+Awarded for the "Smart Blind Belt" research paper at BIT V-Prayukti.
+
+**LeetCode**
+
+1500+ contest rating and 300+ algorithmic problems solved.
+
+**CodeChef**
+
+180+ competitive programming problems solved.
+
+**PSG iTech Hack Fest**
+
+National-level hackathon participant.
+
+These achievements reflect interests in research, algorithmic problem-solving, competitive programming, and practical technical challenges.
+
+### Professional Interests and Target Roles
+
+Kawin's professional interests include:
+
+- Generative AI Application Development.
+- Enterprise Retrieval-Augmented Generation Systems.
+- Large Language Model Integration.
+- LLM Application Engineering.
+- Agentic AI and Tool-Using Workflows.
+- Model Context Protocol (MCP).
+- Python Backend Engineering.
+- Intelligent Workflow Automation.
+- Enterprise AI Applications.
+- Natural Language Processing.
+- Machine Learning and Deep Learning.
+- Practical AI System Architecture and Validation.
+
+Relevant professional roles:
+
+- AI/ML Engineer.
+- Generative AI Developer.
+- GenAI Developer.
+- AI Developer.
+- LLM Application Developer.
+- RAG Engineer.
+- Python AI Developer.
+- Agentic AI Developer.
+
+### Contact Information
+
+For professional opportunities, AI/ML engineering roles, technical discussions, and collaboration:
 
 - **Portfolio:** https://kawinprabhakaran.online/
+- **Email:** kawinprabha08@gmail.com
 - **GitHub:** https://github.com/Kawinkawin
 - **LinkedIn:** https://www.linkedin.com/in/kawinprabhakaran/
-- **Email:** kawinprabha08@gmail.com
+- **Discord:** https://discord.com/users/1577279392571199539
 
-For professional opportunities, technical collaboration, and AI/ML engineering discussions, contact Kawin through the email address above.
+## Portfolio Resources
+
+The following resources provide additional information about Kawin's professional profile, engineering work, and background.
+
+- [Official Portfolio](https://kawinprabhakaran.online/): Main portfolio containing professional background, engineering workflow, projects, technical skills, credentials, and contact details.
+- [About and Engineering Philosophy](https://kawinprabhakaran.online/#about): Personal perspective, thought process, and approach to engineering.
+- [Professional Experience](https://kawinprabhakaran.online/#experience): Current and previous professional experience.
+- [Featured Projects](https://kawinprabhakaran.online/#projects): AI, RAG, MCP, backend, machine learning, and computer vision projects.
+- [Technical Skills](https://kawinprabhakaran.online/#skills): Programming, Generative AI, backend, databases, and development tools.
+- [Education and Credentials](https://kawinprabhakaran.online/#credentials): Academic background, certifications, and professional learning.
+- [Contact](https://kawinprabhakaran.online/#contact): Professional contact information.
+
+## Professional Profiles
+
+- [GitHub Profile](https://github.com/Kawinkawin): Source code, development repositories, and engineering projects.
+- [LinkedIn Profile](https://www.linkedin.com/in/kawinprabhakaran/): Professional background, career updates, and technical perspectives.
+- [Discord Profile](https://discord.com/users/1577279392571199539): Direct communication profile.
+- [Email](mailto:kawinprabha08@gmail.com): Professional enquiries and collaboration.
+
+## Project Repositories
+
+- [Arogyam.ai](https://github.com/Kawinkawin/Arogyam.ai): AI-enabled healthcare consultation application.
+- [Market Mind AI](https://github.com/Kawinkawin/Market-Mind.AI): Stock market analysis and AI application.
+- [AI Speech Therapy Game](https://github.com/Kawinkawin/AI-Speech-Therapy-Game): Interactive speech therapy application.
+- [Surveillance Using Vision Transformers](https://github.com/Kawinkawin/Surveillance-Using-Vision-Transformers): Computer vision and Vision Transformer project.
+
+## Specification and Reference
+
+- [llms.txt Specification](https://llmstxt.org/): Current Markdown format and guidance for LLM-readable website information.

@@ -10,8 +10,11 @@ export const contactSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, 'Please enter your mobile number.')
-    .regex(/^[+\d][\d\s()-]{6,19}$/, 'Please enter a valid mobile number.'),
+    .refine(
+      (val) => val === '' || /^[+\d][\d\s()-]{6,19}$/.test(val),
+      'Please enter a valid mobile number.'
+    )
+    .optional(),
   message: z.string().trim().min(1, 'Please enter your message.'),
 });
 

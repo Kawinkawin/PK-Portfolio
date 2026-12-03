@@ -1,144 +1,168 @@
-.pipeline-graphic {
+.workflow-band {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-5);
 }
 
-.pipeline-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.pipeline-step-badge {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent, var(--color-primary-text));
-}
-
-.pipeline-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-
-.pipeline-track-bg {
-  stroke: var(--border-grid);
-  stroke-width: 2;
-}
-
-.pipeline-track-active {
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-.pipeline-signal-dot {
-  fill: var(--accent, var(--color-signal-active));
-}
-
-.pipeline-node-group {
-  cursor: pointer;
-}
-
-.pipeline-node-outer {
-  fill: var(--bg-surface);
-  stroke: var(--border-strong);
-  stroke-width: 1.5;
-  transition:
-    stroke var(--dur-fast) var(--ease-out),
-    fill var(--dur-fast) var(--ease-out);
-}
-
-.pipeline-node-outer.reached {
-  stroke: var(--accent, var(--color-primary));
-}
-
-.pipeline-node-outer.active {
-  fill: var(--accent-bg, var(--color-primary-subtle));
-  stroke: var(--accent, var(--color-primary));
-  stroke-width: 2;
-}
-
-.pipeline-node-core {
-  fill: var(--text-muted);
-  transition: fill var(--dur-fast) var(--ease-out);
-}
-
-.pipeline-node-core.active {
-  fill: var(--accent, var(--color-primary));
-}
-
-.pipeline-node-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  fill: var(--text-muted);
-  transition: fill var(--dur-fast) var(--ease-out);
-}
-
-.pipeline-node-label.active {
-  fill: var(--accent, var(--text-primary));
-  font-weight: 600;
-}
-
-.pipeline-controls {
+.workflow-header {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2px;
-  padding: 2px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.workflow-heading {
+  margin-top: var(--space-1);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.workflow-lead {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.workflow-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.workflow-stage {
+  position: relative;
+  text-align: left;
+  padding: var(--space-4);
   background-color: var(--bg-surface-sunken);
   border: 1px solid var(--border-grid);
   border-radius: var(--radius-base);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
 
-.pipeline-stage-btn {
-  position: relative;
-  min-height: 2rem;
-  padding-inline: var(--space-2);
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .workflow-stage:hover:not(.active) {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-strong);
+  }
+}
+
+.workflow-stage.active {
+  background-color: var(--bg-surface);
+  border-color: var(--accent, var(--color-primary));
+}
+
+.workflow-stage-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent, var(--color-primary));
+  border-radius: var(--radius-base) var(--radius-base) 0 0;
+}
+
+.workflow-stage-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.workflow-stage-step {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--accent, var(--color-primary-text));
+}
+
+.workflow-stage-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-bg, var(--color-primary-subtle));
+  color: var(--accent, var(--color-primary-text));
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
 }
 
-.pipeline-stage-btn.active {
-  color: var(--accent, var(--text-primary));
-  font-weight: 600;
+.workflow-connector {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-strong);
+  margin-left: var(--space-1);
 }
 
-.pipeline-stage-pill {
-  position: absolute;
-  inset: 0;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--accent-border, var(--border-grid));
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
+.workflow-stage-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
 }
 
-.pipeline-stage-text {
-  position: relative;
-  z-index: 1;
+.workflow-stage-desc {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
 
-.pipeline-readout {
+.workflow-detail-bar {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-grid);
   min-height: 2.5rem;
   display: flex;
   align-items: center;
 }
 
-.pipeline-detail-text {
+.workflow-detail-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.workflow-detail-label {
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  line-height: 1.45;
-  color: var(--text-secondary);
+  font-weight: 600;
+  color: var(--accent, var(--color-primary-text));
+}
+
+.workflow-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 1024px) {
+  .workflow-header {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .workflow-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .workflow-track {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .workflow-connector {
+    display: none;
+  }
 }

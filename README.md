@@ -1,30 +1,36 @@
-# Kawin P — Portfolio (React + TypeScript)
+# Kawin Prabhakaran — AI/ML Engineer Portfolio
 
-Enterprise-grade React + TypeScript migration of Kawin P's personal portfolio website, preserving 100% of the original visual design, animations, responsiveness, and interactive features while adopting a modular, feature-oriented architecture.
+Production React + TypeScript portfolio for **Kawin Prabhakaran** (`Kawin P`), an AI/ML Engineer at Teceze Ltd specializing in Generative AI, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP) integrations, and Python backend engineering.
+
+Built with a Swiss Architectural Engineering Grid, WCAG 2.2 AA+ light/dark themes, multi-tone semantic color tokens, and continuous Motion (`motion/react`) micro-diagrams.
 
 ## Tech Stack
 
 - **Framework**: React 19 + TypeScript (strict mode)
 - **Build Tool**: Vite 6
-- **Routing**: React Router DOM v7 (`BrowserRouter`, lazy-loaded 404 route)
+- **Animation**: Motion (`motion/react`) with `prefers-reduced-motion` support
+- **Routing**: React Router DOM v7 (`BrowserRouter`, project case study routes, `/about`, and 404 fallback)
 - **Forms & Validation**: React Hook Form + Zod (`@hookform/resolvers`)
 - **Icons**: Font Awesome 6 Free (`@fortawesome/fontawesome-free`)
-- **Testing**: Vitest + React Testing Library + Playwright
+- **Testing**: Vitest + React Testing Library + Playwright E2E
 - **Code Quality**: ESLint 9 + Prettier
 
 ## Project Structure
 
 ```text
 src/
-├── app/                   # App shell, providers, and router
+├── app/                   # App shell, providers (<MotionConfig>), and router
 ├── components/
-│   ├── common/            # ErrorBoundary, ParticleCanvas, BackToTop
-│   └── layout/            # MainLayout, Navbar, Footer
+│   ├── common/            # ErrorBoundary, BackToTop
+│   ├── layout/            # MainLayout, Navbar, Footer
+│   └── motion/            # SystemPipelineGraphic, ProjectSchematic, AnimatedCheckmark
 ├── config/                # Typed env config and site constants
 ├── context/               # ThemeContext (dark/light mode state)
-├── features/              # Feature-oriented modules (hero, about, experience, education, projects, skills, certifications, achievements, contact)
-├── hooks/                 # Custom hooks (typing effect, count-up, scroll navigation, reduced motion)
-├── pages/                 # HomePage, NotFoundPage
+├── features/              # Feature modules (hero, about, experience, education, projects, skills, certifications, achievements, contact)
+├── hooks/                 # Custom hooks (scroll navigation, reduced motion)
+├── motion/                # Shared Motion easing, spring, and stagger tokens
+├── pages/                 # HomePage, AboutPage, ProjectDetailPage, NotFoundPage
+├── seo/                   # SEOHead, structured data schemas, GoogleAnalytics
 ├── services/              # Contact submission service
 ├── storage/               # Safe localStorage theme persistence
 ├── styles/                # Design tokens (variables.css), reset.css, globals.css

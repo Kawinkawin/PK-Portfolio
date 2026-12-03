@@ -1,7 +1,7 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
-import { NAV_ITEMS } from '../../config/site';
+import { CONTACT_DETAILS, NAV_ITEMS } from '../../config/site';
 import { useTheme } from '../../context/ThemeContext';
 import { EASE_DRAWER, SPRING_SNAPPY } from '../../motion/tokens';
 import './Navbar.css';
@@ -94,6 +94,16 @@ export function Navbar({ activeSection, isScrolled }: NavbarProps) {
         </nav>
 
         <div className="nav-actions">
+          <a
+            href={CONTACT_DETAILS.resumeUrl}
+            className="btn btn-secondary nav-resume-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i className="fas fa-file-alt" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+
           <motion.button
             type="button"
             className="theme-toggle"

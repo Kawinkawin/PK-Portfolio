@@ -169,7 +169,7 @@ export function ExperienceSection() {
                             )}
                           </div>
                           <span className="exp-tile-action">
-                            <span>Inspect Role</span>
+                            <span>View Role Details</span>
                             <i className="fas fa-arrow-right" aria-hidden="true" />
                           </span>
                         </div>

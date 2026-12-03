@@ -179,9 +179,9 @@ export function ProjectsSection() {
         <div className="section-header-bar">
           <div className="section-heading-group">
             <span className="section-index" data-tone="violet">
-              04 / Selected Work
+              04 / Featured Projects
             </span>
-            <h2 className="section-title">Featured Work</h2>
+            <h2 className="section-title">Featured Projects</h2>
           </div>
 
           <div
