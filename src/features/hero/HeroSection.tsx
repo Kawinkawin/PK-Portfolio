@@ -30,7 +30,7 @@ export function HeroSection() {
             <motion.div className="hero-status-row" variants={HERO_ITEM_VARIANTS}>
               <span className="status-pill">
                 <span className="status-dot" aria-hidden="true" />
-                <span>AIML Engineer · Teceze Ltd</span>
+                <span>AIML Engineer </span>
               </span>
               <span className="hero-location-meta">{CONTACT_DETAILS.location}</span>
             </motion.div>

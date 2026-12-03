@@ -63,7 +63,7 @@ export const CONTACT_DETAILS = {
   phoneDisplay: '+91 99949 68155',
   phoneHref: 'tel:+919994968155',
   resumeUrl: env.resumeUrl,
-  location: 'Coimbatore, Tamil Nadu, India',
+  location: 'Tamil Nadu, India',
 };
 
 export const SOCIAL_LINKS: SocialLink[] = [

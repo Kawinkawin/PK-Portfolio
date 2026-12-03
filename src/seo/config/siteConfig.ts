@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
     url: 'https://kawinprabhakaran.online',
     alumniOf: 'Sri Eshwar College of Engineering',
     worksFor: 'Teceze Ltd',
-    location: 'Coimbatore, Tamil Nadu, India',
+    location: 'Tamil Nadu, India',
   },
 
   /** Social profiles (sameAs for schema.org Person) */

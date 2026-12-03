@@ -14,7 +14,7 @@ Last updated: 2026-12-03
 - **Professional Focus:** Generative AI, LLM Engineering, RAG Systems, MCP Integrations, Python Backend Development
 - **Current Position:** AIML Engineer at Teceze Ltd
 - **Employment Period:** March 2026 – Present
-- **Location:** Coimbatore, Tamil Nadu, India
+- **Location:** Tamil Nadu, India
 - **Education:** B.Tech in Artificial Intelligence and Data Science, Sri Eshwar College of Engineering, Coimbatore (2022–2026, Completed)
 - **Portfolio:** https://kawinprabhakaran.online/
 - **Email:** kawinprabha08@gmail.com
